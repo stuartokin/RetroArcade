@@ -252,3 +252,71 @@ alarm, wave-clear and lost-colony screens.
 
 **Next.** A taller view for Planet Guardian on upright phones; then Brick Blaster polish, or music
 that reacts (last life, wave clear).
+
+## Run 6 — 2026-12-06
+
+**Plan (written before building; this is the monthly new-game run).** The eleven games are all
+real-time reflex games: shoot, dodge, steer, munch, stack. Ideas for something different in kind:
+1. **Twilight Putt**: neon mini golf. Aim, choose your strength and putt round nine holes with
+   bumpers, sand, water, slopes, sliding gates, a spinning bar and a wormhole. Calm, turn-based,
+   skill and planning rather than reflexes.
+2. **Beat Lanes**: a rhythm game where notes fall down four lanes in time with the arcade's own
+   chiptune player, and you tap them on the beat.
+3. **Lighthouse**: steer a lighthouse beam to guide little boats past rocks into harbour at night.
+
+I'm choosing **Twilight Putt**. It is the most different from what's here (no timer, no enemies,
+nothing chasing you), it suits every age, and it works naturally with touch: you pull back from
+the ball like a catapult and let go. Ideas 2 and 3 stay on the list. Rhythm timing can't be judged
+well without hearing it, which I can't do. Plan:
+- its own file, `enhanced/js/putt.js`, so `games.js` doesn't grow further;
+- nine holes, each drawn from a small description (walls, blocks, bumpers, sand, water, slopes,
+  moving gates, a spinning bar, a wormhole), with stars to roll through for bonus points;
+- after hole 9 the course starts again mirrored, with faster moving parts;
+- points by result against par (hole in one, under par, par, over par); three hearts; a heart is
+  lost if you use up a hole's stroke limit (par + 3); a hole in one wins a heart back;
+- keyboard: ◀ ▶ aim (▲ ▼ fine aim), hold Space to swing the power meter, let go to putt;
+  touch or mouse: drag back from anywhere and let go; touch buttons as well;
+- its own music theme, and the usual title screen, score table and sounds.
+
+**What I did.** Built everything in the plan, plus one thing I hadn't planned: on upright screens the
+course turns on its side.
+- `enhanced/js/putt.js` (new, loaded after `games.js` in `play.html`, `?v=r6`) adds `makePutt` to
+  `GAMES` and pushes its own `GAME_LIST` entry. `host.js` got `CTRL.putt` (`lr` + Putt), `LABEL.putt`
+  and `HELP.putt`; a `HELP` entry starting with `!` now replaces the generic key help instead of
+  adding to it. `music.js` got a `putt` theme (92 bpm, major, shuffle, arpeggio, seed 131).
+- Holes are data in `HOLES` (640×480 space): `out` (one or more outline polygons), `blocks`,
+  `bump`, `sand`, `water`, `slope` (with a push), `move` (gates), `spin`, `warp`, `stars`.
+  `mirror()` flips a hole for even rounds; `upright()` transposes it (x,y → y−20, x+20) for a
+  480×640 course when `innerHeight > innerWidth × 1.15`. `G.W`/`G.H` change at `load()` and it fires a
+  `resize` event so the shell refits the canvas.
+- Physics: ball radius 6, sub-steps of ≤2.5 px, collisions against segments with a closest-point
+  push-out and a bounce (walls .72, gates .7 with their own speed, spinner .6 with ω×r). Friction is
+  a steady drag plus a speed-related one (much more in sand). Cup: sinks under 380 px/s, lips out
+  above; a little pull within 18 px. Safety net: if the ball ever ends up off the course or inside a
+  wall it goes back to where it last stopped.
+- Touch: the game uses `onPointer`, so the shell's tap-to-start path isn't used; `onPointer` calls
+  `G.tap()` itself on the title, and ignores presses while paused (`ARCADE.state().paused`).
+- Stroke limit is par + 4 in round 1, par + 3 after. Out of strokes costs a heart.
+- The still scene is painted once per hole into one shared 2× canvas (`makePutt.bg`).
+- Test hooks: `G._peek()`, `G._go(level)`, `G._aim(a)`, `G._putt(power)`, `G._on(x,y)`.
+
+**Noticed.**
+- The test rig's home-page check "home with 51 games" counts exactly 51 games (11 + 40 pretend
+  ones), so it fails with any new game: it now sees "1 / 52". It's in `tests/`, which I mustn't
+  touch; the expected number needs to come from the game list. This is the only failure.
+- A solver that tries 96 aims × 8 strengths per shot, scoring by walking distance to the cup,
+  finished every hole (normal, mirrored and upright) at or under par, so none is impossible.
+  Holes 1, 3 and 7 can be holed in one by a perfect shot.
+- My first solver crashed the browser tab: each game instance painted its own 1280×960 canvas.
+  Sharing one fixed it (harmless in real play, where there is only one game).
+- The moon first sat on top of the course on some holes; it now picks an empty corner or stays away.
+
+**Next.** See how the stroke limit and holes feel to real players; a second nine holes if it's
+popular; the rhythm game idea; a taller Planet Guardian on upright phones (from run 5).
+
+**Tested.** Full rig for the AI side: 1,401 passed, 18 failed. All 18 are the same home-page check
+on nine screens ("the carousel shows 1 / 51" and "› moves the counter on"): it counts exactly 51
+games and now finds 52. Every game check passed, including Twilight Putt on every screen. Before that:
+the solver and the full-game autopilot above, real key presses at 1280×800, a touch drag on the
+folded Fold (344×882) and the Fold on its side (882×344), and pictures of every hole (normal,
+mirrored, upright), the title and the result banners.
