@@ -90,6 +90,15 @@
    "desc": "Stack, spin and clear lines. 2 players: send junk to your rival!",
    "play": "play.html?game=blocks",
    "origin": "classic"
+  },
+  {
+   "id": "putt",
+   "name": "Twilight Putt",
+   "icon": "⛳",
+   "desc": "Neon mini golf after dark: aim, choose your strength and sink it in as few putts as you can.",
+   "play": "play.html?game=putt",
+   "origin": "ai",
+   "born": "2026-12-06"
   }
  ],
  "run": 5

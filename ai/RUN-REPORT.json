@@ -1,25 +1,38 @@
 {
-  "title": "Planet Guardian gets its own cast, a living planet and an alarm for kidnapped colonists",
-  "summary": "This week was all about Planet Guardian. Its enemies and wording followed one well-known old arcade game too closely, so it now has its own story: you protect colonists who live in glowing domes from Grabbers, Frenzies, Hunters, Seeders, Hives and Stingers. Everything is now drawn in code, with a night sky, a ringed moon, hills, a sleeker ship and glowing lasers. When a colonist is carried off out of sight, a siren sounds and an arrow flashes at the edge of the screen.",
-  "kind": "enhance",
+  "title": "A new game: Twilight Putt, neon mini golf after dark",
+  "summary": "This month's new game is Twilight Putt, a nine-hole mini golf course lit up in neon. Every other game in the arcade is about quick reactions, so I wanted something calm, where you plan a shot and judge how hard to hit it, that suits all ages and works naturally on a touch screen: you pull back from the ball like a catapult and let go.",
+  "kind": "new-game",
   "changes": [
     {
-      "game": "guardian",
+      "game": "putt",
       "what": [
-        "New, original cast: colonists instead of 'humanoids'; Grabbers, Frenzies, Hunters, Seeders, Hives and Stingers instead of names borrowed from an old commercial game; a Nova bomb; 'Wave clear' and 'Colony lost' screens",
-        "Every enemy, the ship and the colonists are now drawn in code with soft glows instead of small blocky sprites: the Grabber is a saucer with swaying legs and a tractor beam, the Frenzy a spiky, angry ball that watches you, the Hive a honeycomb, the Stingers little striped wasps",
-        "A real planet: night-sky gradient, a ringed moon, far hills that scroll more slowly, filled green hills with a glowing ridge and crystals, and a dome for each colonist that goes dark if they are lost. When the colony falls the land turns red and the domes go dark",
-        "A sleeker ship that tilts as it climbs or dives, turns round smoothly, leaves an engine trail and shows a shield bubble while it is protected; brighter lasers; shock rings when things explode",
-        "A siren and 'HELP!' when a colonist is grabbed, and a flashing arrow at the edge of the screen pointing to any colonist being carried off out of sight; carried colonists blink on the scanner",
-        "Fairer play: Grabbers wait a few seconds before their first grab in the first two waves, they rise a little more slowly, enemy shots are slower in the first two waves, at most three Hunters at once, and chasers near you are moved away when you come back after losing a ship",
-        "Fixes: Grabbers no longer sink into the ground while lining up, and the stars no longer jump when you fly all the way round the planet",
-        "New heads-up display: bigger colonist count, ship icons for lives and star icons for Nova bombs"
+        "A new game: nine holes of neon mini golf (First Putt, Dog Leg, Bumper Alley, Sand Dunes, The Bridge, The Spinner, Hilltop, Sliding Gates and Wormhole)",
+        "Each hole has its own trick: walls to bank off, bumpers that kick the ball away, sand that slows it, water (one stroke penalty), a slope to climb, sliding gates, a spinning bar and a wormhole that sends the ball to the other side",
+        "Stars on each hole to roll through for bonus points",
+        "Points for a hole in one, under par, par and over par; three hearts, and you lose one if you run out of strokes on a hole; a hole in one wins a heart back",
+        "After hole 9 the course starts again mirrored, with faster moving parts and one stroke fewer to spare",
+        "On upright phones the whole course turns on its side so it fills the screen; it checks again at each hole, so turning the phone works",
+        "Keyboard: left and right to aim, up and down to aim slowly, hold Space and let go to putt as the power meter swings. Touch or mouse: drag back from anywhere and let go, or use the on-screen buttons",
+        "Its own relaxed music theme, sounds, title screen and score table"
       ],
-      "why": "Stuart asked for this run to focus on Planet Guardian. It was the plainest-looking game left, and its names and wording broke the arcade's rule of being original, so it needed a new identity as well as a new look. The alarm and arrow help with the hardest part of the game: noticing a kidnapping that is happening off screen."
+      "why": "The arcade had eleven reflex games and nothing calm or thoughtful. Mini golf is easy to understand at any age, rewards planning and a steady hand rather than speed, and its pull-back-and-let-go control feels natural on a phone."
+    },
+    {
+      "game": "all",
+      "what": [
+        "The player shell knows the new game's buttons (aim left, aim right, putt) and shows its own key help under the game"
+      ],
+      "why": "Small shared changes needed to add the new game; the other games behave exactly as before."
     }
   ],
-  "new_games": [],
-  "retired_games": [],
-  "tested": "Full test rig on the AI-enhanced side: 1,255 checks passed (every screen size from a 344-pixel-wide folded phone to 4K, upright and sideways, keyboard and touch), and the Planet Guardian checks again after the last small changes (455 passed). I played it with real key presses and drove it with an autopilot through six waves, checked the off-screen alarm, the wave-clear screen and the lost-colony scene, and looked at pictures on a desktop, a folded Fold upright and a Fold on its side.",
-  "next": "On a tall, narrow phone the wide game still leaves empty space above and below; a future run could let Planet Guardian show more sky on tall screens. After that, back to Brick Blaster, or music that reacts to what is happening in the game."
+  "ideas": [
+    "Twilight Putt: neon mini golf with bumpers, sand, water, slopes, sliding gates, a spinner and a wormhole",
+    "Beat Lanes: a rhythm game where notes fall down four lanes in time with the arcade's own music",
+    "Lighthouse: steer a lighthouse beam to guide little boats past the rocks into harbour at night"
+  ],
+  "new_games": [
+    "putt"
+  ],
+  "tested": "The arcade's full test rig on every screen size from a folded phone to 4K: 1,401 checks passed, including every check for Twilight Putt and the other eleven games. 18 failed, all the same home-page check, which expects exactly 51 games in a pretend list and now finds 52 because of the new game; that check needs a small fix by a human, since the AI isn't allowed to change the tests. I had a computer player search for a good shot on every hole, normal, mirrored and turned upright, and it finished every hole at or under par, so none is impossible. A sloppier computer player played whole games to check holes, lost hearts, extra hearts and game over all work without errors. I played it with real key presses on a laptop and with a touch drag on the folded Fold and the Fold on its side, and looked at pictures of every hole, the title screen and the hole-in-one and birdie banners.",
+  "next": "Watch how people get on with the stroke limit and the hole designs, and add a second course of nine holes if it is popular. The rhythm game idea is still on the list."
 }
