@@ -3,8 +3,16 @@
 (async()=>{
  const {esc,fmt,nextRun,load,runsFor}=RA,$=id=>document.getElementById(id),root=document.documentElement;
  let d;try{d=await load();}catch(e){$('tiles').innerHTML='<p class="empty">Couldn\'t load the games. Please refresh.</p>';return;}
- const {orig,enh,runs,clips}=d,O=new Map(orig.games.map(g=>[g.id,g])),E=new Map(enh.games.map(g=>[g.id,g]));
- const ids=[...enh.games.map(g=>g.id),...orig.games.map(g=>g.id).filter(id=>!E.has(id))];
+ const {orig,enh,runs,clips}=d,O=new Map(orig.games.map(g=>[g.id,g]));
+ // opened from ApolloMaths: the parent page lends window.RetroHost ({allowAI, exit()}); grown-ups can hide the AI's games
+ const host=(()=>{try{return window.parent!==window&&window.parent.RetroHost||null;}catch(e){return null;}})(),aiOK=!host||host.allowAI!==false;
+ if(host){root.classList.add('hosted');$('hostBack').hidden=false;$('hostBack').onclick=()=>{try{host.exit();}catch(e){}};
+  document.querySelectorAll('#menu a[href^="http"], #info a[href^="http"]').forEach(a=>a.remove());
+  if(!aiOK)document.querySelectorAll('[data-open="log"]').forEach(b=>{if(b.closest('#menu'))b.remove();else b.replaceWith(document.createTextNode(b.textContent.replace(/^📜\s*/,'')));});}
+ const E=new Map((aiOK?enh.games:[]).map(g=>[g.id,g]));
+ // every game opens through play.html, which adds the game controller (the game pages themselves are unchanged)
+ const via=path=>'play.html?p='+encodeURIComponent(path);
+ const ids=[...[...E.values()].map(g=>g.id),...orig.games.map(g=>g.id).filter(id=>!E.has(id))];
  // the newest picture of each game (runs are newest first)
  const pic=id=>{for(const r of runs)if(r.shots&&r.shots[id])return r.shots[id];return '';};
  const games=ids.map(id=>{const e=E.get(id),o=O.get(id),g=e||o,hist=runsFor(runs,id);return{id,e,o,g,hist,born:!!(e&&e.origin==='ai'),pic:pic(id),clip:((clips&&clips.enhanced)||{})[id]||''};});
@@ -13,16 +21,16 @@
  // ---------- the ⓘ popover: description and stats ----------
  const real=runs.filter(r=>r.kind!=='baseline'&&r.status!=='failed'),lastRun=real[0],aiMade=enh.games.filter(g=>g.origin==='ai').length,nr=nextRun();
  $('stats').innerHTML=[['AI runs so far',real.length],['Last change',lastRun?fmt(lastRun.date):'None yet'],
-  ['Next run',nr.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+(nr.getUTCDate()<=7?': a new game':', early')],['Games',`${enh.games.length}${aiMade?` (${aiMade} by the AI)`:''}`]]
+  ['Next run',nr.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+(nr.getUTCDate()<=7?': a new game':', early')],['Games',`${games.length}${aiOK&&aiMade?` (${aiMade} by the AI)`:''}`]]
   .map(([k,v])=>`<div class="stat"><small>${k}</small><b>${esc(v)}</b></div>`).join('');
 
  // ---------- one game, as a tile or a carousel card ----------
- function badge(x){return x.born?'<span class="badge new">AI original</span>':!x.e?'<span class="badge gone">Retired</span>':x.hist.length?`<span class="badge chg">Changed ×${x.hist.length}</span>`:'';}
- function histLine(x){const last=x.hist[0];
+ function badge(x){if(!aiOK)return '';return x.born?'<span class="badge new">AI original</span>':!x.e?'<span class="badge gone">Retired</span>':x.hist.length?`<span class="badge chg">Changed ×${x.hist.length}</span>`:'';}
+ function histLine(x){if(!aiOK)return 'The original game';const last=x.hist[0];
   if(x.born)return `🆕 Invented by the AI${x.e.born?` on ${fmt(x.e.born,{day:'numeric',month:'short'})}`:''}`;
   return last?`Changed ${fmt(last.date,{day:'numeric',month:'short'})}: <a href="#log/game=${encodeURIComponent(x.id)}">what changed?</a>`:'Not changed by the AI yet';}
  function face(x){return `${x.pic?`<img class="pic" src="${esc(x.pic)}" alt="" loading="lazy" draggable="false">`:''}${x.clip&&!still?`<video class="pic clip" muted loop playsinline preload="none" data-src="${esc(x.clip)}" aria-hidden="true"></video>`:''}${badge(x)}<div class="body"><h2><span class="ico" aria-hidden="true">${esc(x.g.icon)}</span>${esc(x.g.name)}</h2><p class="d">${esc(x.g.desc)}</p>
-  <div class="acts">${x.o?`<a class="btn" href="original/${esc(x.o.play)}" title="Play the original">▶<span class="l"> Original</span><span class="s"> Orig.</span></a>`:''}${x.e?`<a class="btn ai" href="enhanced/${esc(x.e.play)}" title="Play the AI's version">✨<span class="l"> AI version</span><span class="s"> AI</span></a>`:''}</div>
+  <div class="acts">${x.o?`<a class="btn" href="${esc(via('original/'+x.o.play))}" title="Play the original">▶<span class="l"> Original</span><span class="s"> Orig.</span></a>`:''}${x.e?`<a class="btn ai" href="${esc(via('enhanced/'+x.e.play))}" title="Play the AI's version">✨<span class="l"> AI version</span><span class="s"> AI</span></a>`:''}</div>
   <div class="hist">${histLine(x)}</div></div>`;}
 
  // ---------- tiles: as many columns and rows as make every game as big as possible on one screen ----------
@@ -63,6 +71,10 @@
   // snap to the nearest card; a clear swipe always moves at least one, however wide the cards are (big screens)
   let snap=Math.round(angle/step)*step;const dx=(e?e.clientX:d0.x)-d0.x;if(snap===Math.round(d0.a/step)*step&&Math.abs(dx)>40)snap+=Math.sign(dx)*step;angle=snap;place(true);};
  wrap.addEventListener('pointerup',end);wrap.addEventListener('pointercancel',end);
+ // the mouse wheel (or a trackpad swipe) turns the carousel one game per notch
+ let wheelAcc=0,wheelT=0;
+ wrap.addEventListener('wheel',e=>{if(root.dataset.view!=='carousel')return;e.preventDefault();const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY,px=e.deltaMode===1?d*33:e.deltaMode===2?d*400:d;
+  const t=performance.now();if(t-wheelT>400)wheelAcc=0;wheelAcc+=px;if(Math.abs(wheelAcc)>=40&&t-wheelT>160){goTo(frontIndex()+Math.sign(wheelAcc));wheelAcc=0;wheelT=t;}},{passive:false});
  // a tap on a side card brings it to the front; a drag never counts as a tap
  wrap.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;return;}const c=e.target.closest('.card');if(c&&!c.classList.contains('front')){e.preventDefault();goTo(+c.dataset.i);}},true);
 
@@ -129,9 +141,10 @@
 
  // ---------- windows, with their own addresses (#log, #log/game=maze, #log/run-3, #how) so Back closes them ----------
  let openWin=null,lastFocus=null,pushed=false;
- let routed=null;
+ let routed=null,padPanel=null;
  function route(){if(location.hash===routed&&openWin)return;routed=location.hash;const h=location.hash.replace(/^#/,''),[name,arg]=h.split('/');
-  if(name==='log'||name==='how'){const g=(arg||'').match(/^game=([\w-]+)/),r=(arg||'').match(/^run-(\d+)/);show(name);if(name==='log')RALog.show(g&&g[1],r?+r[1]:null);}
+  if(name==='pad'&&!padPanel)padPanel=RetroPad.panel($('padBody'));
+  if(name==='log'||name==='how'||name==='pad'){const g=(arg||'').match(/^game=([\w-]+)/),r=(arg||'').match(/^run-(\d+)/);show(name);if(name==='log')RALog.show(g&&g[1],r?+r[1]:null);}
   else show(null);}
  function show(name){if(openWin&&openWin!==name){$('win-'+openWin).hidden=true;}
   if(!name){if(openWin){$('scrim').hidden=true;$('win-'+openWin).hidden=true;openWin=null;if(lastFocus)lastFocus.focus();}return;}
@@ -147,5 +160,19 @@
  document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!openWin)return;const w=$('win-'+openWin),f=[...w.querySelectorAll('a[href],button:not([disabled]),summary,[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent);if(!f.length)return;
   const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){last.focus();e.preventDefault();}else if(!e.shiftKey&&document.activeElement===last){first.focus();e.preventDefault();}});
  addEventListener('hashchange',route);route();
- window.ARCADE_HOME={ready:true,view:()=>root.dataset.view,front:()=>games[frontIndex()].id,open,close,find:t=>find(t).map(h=>h.x.id),highlight};
+
+ // ---------- the game controller on this page: D-pad moves the yellow box, A chooses, B closes; carousel turns ----------
+ function padLoop(){RetroPad.read();
+  if(RetroPad.pad){if(padPanel)padPanel.tick();
+   const scope=()=>openWin?$('win-'+openWin):!menu.hidden?menu:!info.hidden?info:document.body;
+   RetroPad.nav({scope,onShoulder:s=>{if(root.dataset.view==='carousel'&&!openWin)goTo(frontIndex()+s);},
+    onBack:()=>{if(RetroPad.capture){RetroPad.cancelCapture();if(padPanel)padPanel.draw();return true;}return false;},
+    onDir:(dir,f)=>{if(root.dataset.view!=='carousel'||openWin||!menu.hidden||(dir!=='l'&&dir!=='r'))return false;
+     const front=cards[frontIndex()],btns=[...front.querySelectorAll('.acts a')];
+     if(f&&btns.includes(f)){const i=btns.indexOf(f)+(dir==='r'?1:-1);if(btns[i]){RetroPad.setFocus(btns[i]);return true;}}
+     else if(f&&!front.contains(f))return false;
+     goTo(frontIndex()+(dir==='r'?1:-1));requestAnimationFrame(()=>{const b=[...cards[frontIndex()].querySelectorAll('.acts a')];const t=dir==='r'?b[0]:b[b.length-1];if(t)RetroPad.setFocus(t);});return true;}});}
+  requestAnimationFrame(padLoop);}
+ requestAnimationFrame(padLoop);
+ window.ARCADE_HOME={hosted:!!host,aiOK,ready:true,view:()=>root.dataset.view,front:()=>games[frontIndex()].id,open,close,find:t=>find(t).map(h=>h.x.id),highlight};
 })();

@@ -39,3 +39,11 @@ See also `docs/SHARED-LESSONS.md` in stuartokin.github.io.
     request was "not mergeable" because two human pushes meanwhile had also changed `data/changes.json`
     and `version.json`. The publish step now rebuilds the run onto the latest `main`
     (`tools/evolve/onto-main.mjs`). Still best to avoid pushing during a run (Actions tab shows it). (27 Nov 2026)
+12. **A redraw loses the keyboard/controller focus.** The controller panel re-renders itself the first time it
+    sees a pad; that replaced the button the yellow box was on, so the box vanished. Any panel that rebuilds its
+    HTML must put the focus back on the same control (by its data attribute). (11 Dec 2026)
+13. **A page without `box-sizing:border-box` overflows phones.** `play.html` had its own small stylesheet and a
+    `width:calc(100vw - 24px)` panel with padding came out 404 px wide on a 390 px phone. (11 Dec 2026)
+14. **Controllers can be added without touching the games.** Same-origin frames can be sent key presses
+    (`new win.KeyboardEvent(...)` dispatched inside the frame), so a wrapper page gives every game, including
+    the AI's future ones, controller support for free. (11 Dec 2026)

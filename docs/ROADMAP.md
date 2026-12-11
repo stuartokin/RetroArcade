@@ -32,6 +32,13 @@
 - **27 Nov 2026**: run 4 published by hand after the fix (Stuart chose "publish"); PR #3 closed by the
   push. If a run is held back by a rig fault again, the same recipe works: KNOWLEDGE → evolve.
 
+- **11 Dec 2026** (Stuart): game controllers, added outside the games (`play.html` + `assets/pad.js`), so
+  neither `original/` nor `enhanced/` changed. **AI conditions changed:** `ai/BRIEF.md` now asks every play
+  page to keep its keyboard controls listening on the page (the controller presses keys), and
+  `tests/check.js` checks every game starts with A and pauses with START through `play.html`.
+- **11 Dec 2026** (Stuart): ApolloMaths opens this arcade in a frame (its own 🕹 Retro Arcade tile); a
+  grown-ups' switch there can hide the AI-enhanced games. ApolloMaths still isn't changed from this repo.
+
 ## Open / waiting on Stuart
 
 - [x] `ANTHROPIC_API_KEY` secret (done 16 Nov).

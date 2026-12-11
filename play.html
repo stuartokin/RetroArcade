@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07081a">
+<title>Retro Arcade</title>
+<link rel="stylesheet" href="assets/pad.css?v=1">
+<style>
+ /* play.html: holds one game (original/, enhanced/ or a past AI run) in a frame and adds the game controller.
+    The game page itself is unchanged; this page only sends it key presses. */
+ *{box-sizing:border-box}
+ html,body{margin:0;height:100%;background:#07081a;overflow:hidden;color:#eef0ff;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+ #game{border:0;display:block;width:100%;height:100dvh}
+ #padBtn{position:fixed;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;border:1px solid #2a2f63;border-radius:20px;background:rgba(18,21,58,.92);color:#ffe45e;padding:5px 12px;font:700 13px system-ui,sans-serif;cursor:pointer}
+ #padBtn[hidden]{display:none}
+ #scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9}
+ #panel{position:fixed;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%);width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;
+  background:#181c4a;border:1px solid #2a2f63;border-radius:14px;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+ #panel h2{margin:0 0 10px;font-size:18px;color:#ffe45e}
+ [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<iframe id="game" title="Game" allow="fullscreen; autoplay; gamepad"></iframe>
+<button type="button" id="padBtn" hidden>🎮 Controller</button>
+<div id="scrim" hidden></div>
+<section id="panel" role="dialog" aria-modal="true" aria-labelledby="panelT" hidden>
+  <h2 id="panelT">🎮 Game controller</h2>
+  <div id="panelBody"></div>
+</section>
+<script src="assets/pad.js?v=1"></script>
+<script src="assets/play.js?v=1"></script>
+</body>
+</html>

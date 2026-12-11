@@ -1,0 +1,15 @@
+/* The 🎮 game controller panel: on the home page (⋮ → Game controller) and inside a game (SELECT, or the 🎮 button). */
+.padst{margin:0 0 12px;color:#a3abd3}.padst.on{color:#3cff6a}
+.padrows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px 18px}
+.padrow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.padrow span{min-width:0;overflow-wrap:anywhere}
+.padrow button,.padopts button,.padacts button,.padacts a{font:inherit;font-weight:700;color:#eef0ff;background:rgba(18,21,58,.9);border:1px solid #2a2f63;border-radius:9px;padding:7px 10px;cursor:pointer;text-decoration:none;line-height:1.2}
+.padrow button{min-width:120px;flex:none}
+.padrow button.cap{background:#ffe45e;color:#10142b;border-color:#ffe45e}
+.padopts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;align-items:center}
+.padopts [aria-pressed=true]{border-color:#3fe0ff;background:#1a2a66}
+.padstick{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.padhelp{font-size:13px;color:#a3abd3;margin:10px 0}
+.padacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.padacts [data-reset]{border-color:#ff2d55}
+.padacts .go{background:#3fe0ff;color:#00121a;border:0}

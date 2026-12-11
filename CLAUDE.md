@@ -35,6 +35,7 @@ Start every human-led session by reading, in order:
 | Task | Do this |
 |---|---|
 | Look at it locally | `npm run serve` → http://localhost:8820/ |
+| Game controller, carousel wheel, ApolloMaths hosting | `play.html` + `assets/pad.js` + `assets/play.js` (outside the games); `assets/home.js` (KNOWLEDGE §2) |
 | Test everything | `node tests/check.js` (≈ 8 min) · `--quick` · `--side=enhanced` · `--games=maze` · `--url=https://stuartokin.github.io/RetroArcade/` |
 | Start an AI run by hand | GitHub → Actions → *Evolve the games* → Run workflow (choose focus, game, note, budget) |
 | Pause the weekly run | `automation.json` → `"paused": true` (or the master in stuartokin.github.io) |

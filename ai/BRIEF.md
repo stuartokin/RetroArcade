@@ -35,6 +35,10 @@ in your journal.
      returns at least `{score, over, intro}`.
    - start from Space or Enter on a keyboard, and from a tap on the game on a touch screen.
    - be playable by touch (phones, the folded and open Samsung Fold, iPad) as well as by keyboard.
+   - keep its keyboard controls listening on the page (`keydown`/`keyup` on `window` or `document`):
+     the site's `play.html` holds each game in a frame and adds game controllers by pressing the
+     arrow keys, Space, B, P and Enter for the player. The rig checks every game starts with the
+     controller's A button and pauses with START.
    - never be wider than the screen. The rig tests 344 px wide up to 4K, upright and sideways
      (882×344).
    - keep the game area fully on screen, at a decent size.

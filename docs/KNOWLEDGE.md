@@ -25,6 +25,9 @@ what the AI did, when, and why, and play any past week's version.
 | previews (in `home.js`) | `<video class=clip>` over each still; landscape games get `.wide` (shown whole, `contain`); an IntersectionObserver plays tiles on screen; the carousel plays its front card; none for reduced motion |
 | `assets/evolution.js` | `RALog.show(game, run)`: draws the log inside its window (chips, runs newest first, before → after pictures, past-version links, PR and run log) |
 | `evolution.html` | Redirect to `./#log` (keeps old links working) |
+| `play.html` + `assets/play.js` | Holds one game in a frame (`play.html?p=original/play.html%3Fgame%3Dmaze`; only `original/`, `enhanced/` or `archive/run-N/` pages) and drives it with a game controller. The game's own "◀ Arcade" links are pointed at the frame's parent. SELECT or 🎮 opens the settings panel and pauses (P) the game; closing resumes it. `window.PLAY` is the test hook |
+| `assets/pad.js`, `assets/pad.css` | `RetroPad`: reads the first connected controller; `drive(win)` holds the matching keys down in a game's frame (arrows, Space, B; P on START; Enter on the game-over card); `nav()` moves a yellow box over a page's buttons (A clicks, B = Escape); `panel()` is the settings (remap, invert, stick). Settings in `localStorage['retro.pad']` |
+| hosted mode (in `home.js`, `play.js`) | When the parent page (ApolloMaths) has `window.RetroHost={allowAI,exit()}`: ◀ Back button, no off-site links, and with `allowAI:false` only the originals (no AI versions, no log) |
 | `assets/common.js`, `assets/site.css` | Shared loader (games lists, log, version), next-run date, styles |
 | `original/` | `play.html` (one page plays any game: `?game=id`), `js/host.js` (shell), `js/retro.js` (pixel toolkit), `js/games.js` (all 11 games), `css/play.css`, `games.json` |
 | `enhanced/` | The AI's copy: same layout to begin with; the AI may restructure it |
@@ -130,6 +133,11 @@ the rig read these. Ids are permanent: the history is keyed on them.
   - opens; `ARCADE.ready`; the game area is on screen and at least 15% of it
   - starts from a tap (with a wobble) or a key
   - played with keys and pads for ~2 s: the picture moves, isn't blank, no overflow, no errors
+- **Controller** (laptop and phone; simulated pad, `navigator.getGamepads` replaced): stick → arrow held in
+  the game and released, invert flips it, SELECT opens the panel and pauses, A + a new button remaps and is
+  saved, B closes and resumes; home: play buttons go through `play.html`, the wheel and the D-pad turn the
+  carousel, A plays the front game, ⋮ → Game controller; hosted with AI allowed and hidden. On the laptop
+  every game on both sides starts with A and pauses / resumes with START inside `play.html`.
 - **Results:** in `tests/out/last-run.txt`.
 
 ## 7. History

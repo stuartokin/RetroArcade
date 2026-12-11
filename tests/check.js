@@ -147,6 +147,89 @@ async function checkGame(browser,base,d,side,g){const {ctx,page,errs}=await newP
  }catch(e){ok(false,`${tag}: ran without crashing`,e.message.split('\n')[0]);}
  await ctx.close();}
 
+
+// ---------- game controller (11 Dec 2026): play.html drives each game with a simulated pad; the carousel turns with
+// the mouse wheel; opened from ApolloMaths (window.RetroHost), the page shows a way back and can hide the AI's games
+const PAD_STUB=()=>{const B=n=>Array.from({length:n},()=>({pressed:false,value:0,touched:false}));
+ window.__gp={id:'Rig pad (STANDARD GAMEPAD)',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:B(17),timestamp:0};
+ navigator.getGamepads=()=>[window.__gp,null,null,null];};
+async function padPress(page,i,hold=140){await page.evaluate(i=>{const b=__gp.buttons[i];b.pressed=true;b.value=1;},i);await page.waitForTimeout(hold);
+ await page.evaluate(i=>{const b=__gp.buttons[i];b.pressed=false;b.value=0;},i);await page.waitForTimeout(140);}
+const inner=(page,fn)=>page.evaluate(fn=>{try{return (new Function('w',`return (${fn})(w)`))(document.getElementById('game').contentWindow);}catch(e){return 'ERR '+e.message;}},String(fn));
+async function padGame(browser,base,d,side,g){const {ctx,page,errs}=await newPage(browser,d);const tag=`controller ${side}/${g.id} @${d.name}`;
+ try{await ctx.addInitScript(PAD_STUB);
+  await page.goto(base+'play.html?p='+encodeURIComponent(`${side}/${g.play}`),{waitUntil:'load'});
+  const ready=await page.waitForFunction(()=>window.PLAY&&PLAY.ready&&(()=>{try{return document.getElementById('game').contentWindow.ARCADE.ready}catch(e){return false}})(),null,{timeout:10000}).then(()=>true,()=>false);
+  ok(ready,`${tag}: opens inside play.html`);if(!ready){await ctx.close();return;}
+  await page.waitForTimeout(250);await padPress(page,0);
+  await page.waitForFunction(()=>!PLAY.state().intro,null,{timeout:2500}).catch(()=>{});
+  ok(!(await page.evaluate(()=>PLAY.state().intro)),`${tag}: A starts the game`,JSON.stringify(await page.evaluate(()=>PLAY.state())));
+  await padPress(page,9);ok(await page.evaluate(()=>!!PLAY.state().paused),`${tag}: START pauses`);
+  await padPress(page,9);ok(await page.evaluate(()=>!PLAY.state().paused),`${tag}: START carries on`);
+  ok(!errs.length,`${tag}: no errors`,errs.slice(0,3).join(' | '));
+ }catch(e){ok(false,`${tag}: ran without crashing`,e.message.split('\n')[0]);}
+ await ctx.close();}
+async function checkPad(browser,base,d,E,O){const tag=`controller @${d.name}`;
+ // play.html: the stick moves (arrow key held in the game), SELECT opens the settings and pauses, a new button is saved
+ {const {ctx,page,errs}=await newPage(browser,d);await ctx.addInitScript(PAD_STUB);
+  const g=O.games.find(x=>x.id==='invaders')||O.games[0];
+  await page.goto(base+'play.html?p='+encodeURIComponent('original/'+g.play),{waitUntil:'load'});
+  await page.waitForFunction(()=>window.PLAY&&PLAY.ready,null,{timeout:10000}).catch(()=>{});await page.waitForTimeout(250);
+  ok(await inner(page,w=>w.location.pathname.endsWith('/original/play.html')),`${tag}: play.html shows the game page in its frame`);
+  ok(await inner(page,w=>[...w.document.querySelectorAll('a.home')].every(a=>a.target==='_parent')),`${tag}: the game's "back to the arcade" links leave the frame`);
+  await padPress(page,0);
+  await page.evaluate(()=>{__gp.axes=[0.9,0,0,0];});await page.waitForTimeout(200);
+  ok(JSON.stringify(await page.evaluate(()=>RetroPad.sent))==='["ArrowRight"]',`${tag}: pushing the stick right holds the right arrow in the game`,JSON.stringify(await page.evaluate(()=>RetroPad.sent)));
+  await page.evaluate(()=>{RetroPad.settings.invX=true;});await page.waitForTimeout(150);
+  ok(JSON.stringify(await page.evaluate(()=>RetroPad.sent))==='["ArrowLeft"]',`${tag}: invert left/right turns it into the left arrow`,JSON.stringify(await page.evaluate(()=>RetroPad.sent)));
+  await page.evaluate(()=>{RetroPad.settings.invX=false;__gp.axes=[0,0,0,0];});await page.waitForTimeout(150);
+  ok((await page.evaluate(()=>RetroPad.sent)).length===0,`${tag}: letting go releases the key`);
+  await padPress(page,8);
+  ok(await page.evaluate(()=>PLAY.panel()&&PLAY.state().paused),`${tag}: SELECT opens the controller settings and pauses the game`);
+  const box=await page.$eval('#panel',e=>{const r=e.getBoundingClientRect();return{l:r.left,t:r.top,r:r.right,b:r.bottom};});
+  ok(box.l>=-1&&box.t>=-1&&box.r<=d.w+1&&box.b<=d.h+1,`${tag}: the settings panel is on screen`,JSON.stringify(box));
+  ok(await overflow(page)<=1,`${tag}: not wider than the screen`);
+  ok(await page.evaluate(()=>RetroPad.focus&&RetroPad.focus.dataset.cap==='fire'),`${tag}: the yellow box starts on the first row`);
+  await padPress(page,0);ok(await page.evaluate(()=>RetroPad.capture==='fire'),`${tag}: A on a row waits for a new button`);
+  await padPress(page,3);ok(JSON.stringify(await page.evaluate(()=>RetroPad.settings.map.fire))==='3',`${tag}: pressing Y saves it for Fire`);
+  ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('retro.pad')).map.fire===3),`${tag}: the setting is kept on this device`);
+  await padPress(page,1);ok(await page.evaluate(()=>!PLAY.panel()&&!PLAY.state().paused),`${tag}: B closes the panel and the game carries on`);
+  await page.evaluate(()=>{const b=__gp.buttons[3];b.pressed=true;b.value=1;});await page.waitForTimeout(200);
+  ok(JSON.stringify(await page.evaluate(()=>RetroPad.sent))==='[" "]',`${tag}: the new Fire button (Y) holds Space in the game`,JSON.stringify(await page.evaluate(()=>RetroPad.sent)));
+  await page.evaluate(()=>{const b=__gp.buttons[3];b.pressed=false;b.value=0;localStorage.removeItem('retro.pad');});
+  ok(!errs.length,`${tag}: no errors`,errs.slice(0,3).join(' | '));await ctx.close();}
+ // home page: tiles open through play.html; the wheel and the pad turn the carousel; ⋮ → Game controller
+ {const {ctx,page,errs}=await newPage(browser,d);await ctx.addInitScript(PAD_STUB);
+  await page.goto(base+'?view=carousel',{waitUntil:'load'});await page.waitForFunction(()=>window.ARCADE_HOME&&ARCADE_HOME.ready,null,{timeout:8000}).catch(()=>{});await page.waitForTimeout(300);
+  ok(await page.$$eval('.acts a',a=>a.length>0&&a.every(x=>/play\.html\?p=(original|enhanced)%2F/.test(x.getAttribute('href')))),`${tag}: every play button opens through play.html`);
+  if(!d.touch){const c=await page.$eval('#ringWrap',e=>{const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};});await page.mouse.move(c.x,c.y);
+   const f0=await page.evaluate(()=>ARCADE_HOME.front());await page.mouse.wheel(0,120);await page.waitForTimeout(650);const f1=await page.evaluate(()=>ARCADE_HOME.front());
+   ok(f1!==f0,`${tag}: the mouse wheel turns the carousel`,`${f0} → ${f1}`);
+   await page.mouse.wheel(0,-120);await page.waitForTimeout(650);ok(await page.evaluate(()=>ARCADE_HOME.front())===f0,`${tag}: wheel the other way turns it back`);
+   ok(await page.evaluate(()=>document.documentElement.scrollTop===0&&document.scrollingElement.scrollTop===0),`${tag}: the wheel doesn't scroll the page`);}
+  const p0=await page.evaluate(()=>ARCADE_HOME.front());await padPress(page,15);await page.waitForTimeout(600);
+  ok(await page.evaluate(()=>ARCADE_HOME.front())!==p0,`${tag}: D-pad right turns the carousel`);
+  ok(await page.evaluate(()=>!!(RetroPad.focus&&RetroPad.focus.closest('.card.front'))),`${tag}: the yellow box is on the front game's play button`);
+  await padPress(page,0);await page.waitForURL(/play\.html\?p=/,{timeout:6000}).catch(()=>{});
+  ok(/play\.html\?p=/.test(page.url()),`${tag}: A plays the front game`,page.url().replace(base,''));
+  await page.goto(base+'?view=tiles#pad',{waitUntil:'load'});await page.waitForTimeout(500);
+  ok(await page.isVisible('#win-pad')&&await page.$$eval('#padBody [data-cap]',b=>b.length)>=4,`${tag}: ⋮ → Game controller opens the settings window`);
+  ok(/Connected: Rig pad/.test(await page.textContent('#padBody')),`${tag}: it names the connected controller`);
+  ok(await overflow(page)<=1,`${tag}: settings window not wider than the screen`);
+  ok(!errs.length,`${tag}: no errors`,errs.slice(0,3).join(' | '));await ctx.close();}
+ // opened from ApolloMaths: a parent page with window.RetroHost; AI games hidden when the grown-ups say so
+ for(const allowAI of [true,false]){const {ctx,page,errs}=await newPage(browser,d);const t2=`${tag} hosted (AI ${allowAI?'allowed':'hidden'})`;
+  await page.route('**/__host.html',r=>r.fulfill({contentType:'text/html',body:`<!doctype html><body style="margin:0"><script>window.RetroHost={v:1,allowAI:${allowAI},exited:0,exit(){this.exited++;}};</script><iframe id="f" src="./?view=tiles" style="border:0;width:100vw;height:100vh" allow="fullscreen; gamepad"></iframe></body>`}));
+  await page.goto(base+'__host.html',{waitUntil:'load'});const fr=page.frameLocator('#f');
+  await page.waitForFunction(()=>{try{return document.getElementById('f').contentWindow.ARCADE_HOME.ready}catch(e){return false}},null,{timeout:8000}).catch(()=>{});await page.waitForTimeout(300);
+  const st=await page.evaluate(()=>{const w=document.getElementById('f').contentWindow,doc=w.document;if(!w.ARCADE_HOME)return{url:w.location.href};return{hosted:w.ARCADE_HOME.hosted,back:!doc.getElementById('hostBack').hidden,ext:doc.querySelectorAll('#menu a[href^="http"],#info a[href^="http"]').length,ai:doc.querySelectorAll('.acts a.ai').length,tiles:doc.querySelectorAll('.tile').length,log:doc.querySelectorAll('#menu [data-open="log"]').length};});
+  ok(st.hosted&&st.back&&st.ext===0,`${t2}: shows ◀ Back and no links off the site`,JSON.stringify(st)+' '+errs.join(' | '));if(!st.hosted){await ctx.close();continue;}
+  ok(allowAI?st.ai>0&&st.log===1:st.ai===0&&st.log===0&&st.tiles===O.games.length,`${t2}: AI versions ${allowAI?'shown':'and the log hidden; one tile per original game'}`,JSON.stringify(st));
+  await fr.locator('#hostBack').click();ok(await page.evaluate(()=>RetroHost.exited===1),`${t2}: ◀ Back asks ApolloMaths to close the arcade`);
+  if(!allowAI){await page.evaluate(()=>{document.getElementById('f').src='play.html?p='+encodeURIComponent('enhanced/play.html?game=maze');});await page.waitForTimeout(1500);
+   ok(await page.evaluate(()=>{const p=document.getElementById('f').contentWindow.location.pathname;return !/play\.html$/.test(p);}),`${t2}: an AI game can't be opened by its address`);}
+  ok(!errs.length,`${t2}: no errors`,errs.slice(0,3).join(' | '));await ctx.close();}}
+
 (async()=>{const t0=Date.now();let server=null,base=URL0;
  if(!base){server=await serve(0);base=`http://127.0.0.1:${server.address().port}/`;}if(!base.endsWith('/'))base+='/';
  const read=p=>URL0?fetch(base+p).then(r=>r.json()):Promise.resolve(JSON.parse(fs.readFileSync(path.join(ROOT,p),'utf8')));
@@ -160,6 +243,8 @@ async function checkGame(browser,base,d,side,g){const {ctx,page,errs}=await newP
  const browser=await chromium.launch();
  for(const d of DEVICES){console.log(`• ${d.name} (${d.w}×${d.h}${d.touch?', touch':''})`);
   await checkHome(browser,base,d,E,O);
+  if(['laptop','phone'].includes(d.name))await checkPad(browser,base,d,E,O);
+  if(d.name==='laptop')for(const [side,L] of [['original',O],['enhanced',E]]){if(SIDE!=='both'&&SIDE!==side)continue;for(const g of L.games.filter(g=>!ONLY||ONLY.includes(g.id)))await padGame(browser,base,d,side,g);}
   if(d.games==='none')continue;
   for(const [side,L] of [['original',O],['enhanced',E]]){if(SIDE!=='both'&&SIDE!==side)continue;
    let list=L.games.filter(g=>!ONLY||ONLY.includes(g.id));

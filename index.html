@@ -8,7 +8,8 @@
 <meta name="description" content="Retro arcade games. Every week an AI gets free rein to improve them or invent new ones. Play the originals, play the AI's versions, and see every change.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/pad.css?v=1">
 <script>
  /* Pick tiles or carousel before first paint, so the wrong view never flashes up (?view= wins, then the saved choice). */
  (function(){var v=null;try{v=new URLSearchParams(location.search).get('view')||localStorage.getItem('retro.view');}catch(e){}
@@ -17,6 +18,7 @@
 </head>
 <body class="app">
 <header class="topbar">
+  <button type="button" class="hostback" id="hostBack" hidden>◀ <span>Back</span></button>
   <h1 class="logo"><span>RETRO</span> <span>ARCADE</span></h1>
   <button type="button" class="ibtn" id="infoBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="info" title="About this arcade" aria-label="About this arcade">
     <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="4.6" r="1" fill="currentColor"/><path d="M8 7v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -38,6 +40,7 @@
     </button>
     <div class="menu" id="menu" role="menu" hidden>
       <button type="button" role="menuitem" data-open="log">📜 Evolution log</button>
+      <button type="button" role="menuitem" data-open="pad">🎮 Game controller</button>
       <button type="button" role="menuitem" data-open="how">🧪 How it works</button>
       <button type="button" role="menuitem" data-open="about">ⓘ About</button>
       <a role="menuitem" href="https://github.com/stuartokin/RetroArcade">⌥ Code on GitHub</a>
@@ -76,6 +79,10 @@
     <p class="small">The AI keeps a <a href="https://github.com/stuartokin/RetroArcade/blob/main/ai/JOURNAL.md">journal</a> of ideas between runs. Full code history is on <a href="https://github.com/stuartokin/RetroArcade">GitHub</a>.</p>
   </div>
 </section>
+<section class="win small" id="win-pad" role="dialog" aria-modal="true" aria-labelledby="win-pad-t" hidden>
+  <header class="wbar"><span class="wdots" aria-hidden="true"><i></i><i></i><i></i></span><h2 id="win-pad-t">🎮 Game controller</h2><button type="button" class="ibtn wclose" data-close aria-label="Close">✕</button></header>
+  <div class="wbody" id="padBody"></div>
+</section>
 <section class="win" id="win-how" role="dialog" aria-modal="true" aria-labelledby="win-how-t" hidden>
   <header class="wbar"><span class="wdots" aria-hidden="true"><i></i><i></i><i></i></span><h2 id="win-how-t">🧪 How it works</h2><button type="button" class="ibtn wclose" data-close aria-label="Close">✕</button></header>
   <div class="wbody prose">
@@ -88,12 +95,13 @@
     </ol>
     <p>Each run has a spending cap, and its cost is shown in the log. The AI also keeps a <a href="https://github.com/stuartokin/RetroArcade/blob/main/ai/JOURNAL.md">journal</a> between runs, so it can plan changes over several weeks.</p>
     <p>Scores are kept on this device only. Nothing is sent anywhere.</p>
-    <p><b>Controls:</b> arrows or W A S D to move, Space to fire, P to pause. On touch screens, buttons appear beside or below the game.</p>
+    <p><b>Controls:</b> arrows or W A S D to move, Space to fire, P to pause. On touch screens, buttons appear beside or below the game. A game controller works too: D-pad or stick to move, A to fire, B for the second button, START to pause, SELECT for its settings (⋮ → 🎮 Game controller).</p>
   </div>
 </section>
 
+<script src="assets/pad.js?v=1"></script>
 <script src="assets/common.js?v=5"></script>
 <script src="assets/evolution.js?v=5"></script>
-<script src="assets/home.js?v=5"></script>
+<script src="assets/home.js?v=6"></script>
 </body>
 </html>

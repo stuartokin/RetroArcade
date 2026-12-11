@@ -2,6 +2,23 @@
 
 The AI's changes to the games are logged separately in `data/changes.json` (the evolution page).
 
+## 1.4.0 — 11 Dec 2026
+
+- **Game controllers.** Every game now opens through `play.html?p=<side>/<page>`, a thin page that holds
+  the game in a frame and turns a controller into the keys the game already knows (`assets/pad.js`):
+  D-pad or stick to move, A fire/start, X spare fire, B second button, START pause, A on the game-over
+  card plays again. SELECT (or the 🎮 button) opens the controller settings and pauses the game: choose
+  which button does what, invert up/down and left/right, and which stick moves (left, right or both).
+  Kept per device (`retro.pad`). The game pages in `original/` and `enhanced/` are unchanged.
+- **Home page with a controller:** the D-pad moves a yellow box over the buttons, A chooses, B closes;
+  in the carousel left/right (and LB/RB) turn it. ⋮ → 🎮 Game controller opens the same settings.
+- **Mouse wheel turns the carousel**, one game per notch (Stuart).
+- **Opened from ApolloMaths:** when the parent page lends `window.RetroHost` (`{allowAI, exit()}`), the home
+  page shows ◀ Back, drops links that leave the site, and with `allowAI:false` shows only the original
+  games (no AI versions, no log); `play.html` refuses an AI game by its address too.
+- Rig: controller checks (laptop and phone), every game on both sides starts with A and pauses with
+  START through `play.html`, the wheel, and the hosted page with AI allowed and hidden.
+
 ## 1.3.1 — 27 Nov 2026
 
 - **Run 5 published** (Planet Guardian: its own cast, a living planet and a kidnap alarm). It passed every
