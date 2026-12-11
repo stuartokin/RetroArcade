@@ -153,7 +153,7 @@ async function checkGame(browser,base,d,side,g){const {ctx,page,errs}=await newP
 const PAD_STUB=()=>{const B=n=>Array.from({length:n},()=>({pressed:false,value:0,touched:false}));
  window.__gp={id:'Rig pad (STANDARD GAMEPAD)',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:B(17),timestamp:0};
  navigator.getGamepads=()=>[window.__gp,null,null,null];};
-async function padPress(page,i,hold=140){await page.evaluate(i=>{const b=__gp.buttons[i];b.pressed=true;b.value=1;},i);await page.waitForTimeout(hold);
+async function padPress(page,i,hold=220){await page.evaluate(i=>{const b=__gp.buttons[i];b.pressed=true;b.value=1;},i);await page.waitForTimeout(hold);
  await page.evaluate(i=>{const b=__gp.buttons[i];b.pressed=false;b.value=0;},i);await page.waitForTimeout(140);}
 const inner=(page,fn)=>page.evaluate(fn=>{try{return (new Function('w',`return (${fn})(w)`))(document.getElementById('game').contentWindow);}catch(e){return 'ERR '+e.message;}},String(fn));
 async function padGame(browser,base,d,side,g){const {ctx,page,errs}=await newPage(browser,d);const tag=`controller ${side}/${g.id} @${d.name}`;
@@ -207,7 +207,7 @@ async function checkPad(browser,base,d,E,O){const tag=`controller @${d.name}`;
    ok(f1!==f0,`${tag}: the mouse wheel turns the carousel`,`${f0} → ${f1}`);
    await page.mouse.wheel(0,-120);await page.waitForTimeout(650);ok(await page.evaluate(()=>ARCADE_HOME.front())===f0,`${tag}: wheel the other way turns it back`);
    ok(await page.evaluate(()=>document.documentElement.scrollTop===0&&document.scrollingElement.scrollTop===0),`${tag}: the wheel doesn't scroll the page`);}
-  const p0=await page.evaluate(()=>ARCADE_HOME.front());await padPress(page,15);await page.waitForTimeout(600);
+  const p0=await page.evaluate(()=>ARCADE_HOME.front());await padPress(page,15);await page.waitForFunction(p0=>ARCADE_HOME.front()!==p0&&RetroPad.focus&&RetroPad.focus.closest('.card.front'),p0,{timeout:3000}).catch(()=>{});
   ok(await page.evaluate(()=>ARCADE_HOME.front())!==p0,`${tag}: D-pad right turns the carousel`);
   ok(await page.evaluate(()=>!!(RetroPad.focus&&RetroPad.focus.closest('.card.front'))),`${tag}: the yellow box is on the front game's play button`);
   await padPress(page,0);await page.waitForURL(/play\.html\?p=/,{timeout:6000}).catch(()=>{});
