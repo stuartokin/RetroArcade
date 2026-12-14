@@ -65,7 +65,7 @@ async function checkHome(browser,base,d,E,O){const want=new Set([...E.games.map(
   ok(!errs.length,`${tag}: no errors`,errs.join(' | '));await ctx.close();}
  // room to grow: with 40 more (pretend) AI games, tiles stay a usable size and scroll inside the page, the page
  // itself never scrolls or gets wider than the screen, and the carousel shows a counter instead of 51 dots
- {const {ctx,page,errs}=await newPage(browser,d);const tag=`home with 51 games @${d.name}`;
+ {const {ctx,page,errs}=await newPage(browser,d);const tag=`home with ${want+40} games @${d.name}`;
   await page.route('**/enhanced/games.json',async r=>{const j=await (await r.fetch()).json();const src=j.games.slice();for(let i=0;i<40;i++){const g=src[i%src.length];j.games.push({...g,id:'pretend'+i,name:'Pretend '+(i+1),origin:'ai',born:'2026-12-01'});}r.fulfill({json:j});});
   await page.goto(base+'?view=tiles',{waitUntil:'load'});await page.waitForFunction(()=>window.ARCADE_HOME&&ARCADE_HOME.ready,null,{timeout:8000}).catch(()=>{});await page.waitForTimeout(150);
   ok(await page.$$eval('.tile',t=>t.length)===want+40,`${tag}: a tile for every game`);
@@ -76,8 +76,8 @@ async function checkHome(browser,base,d,E,O){const want=new Set([...E.games.map(
   const last=await page.evaluate(()=>{const g=document.getElementById('tiles'),t=[...document.querySelectorAll('.tile')].pop();g.scrollTop=g.scrollHeight;const r=t.getBoundingClientRect(),G=g.getBoundingClientRect();return r.top>=G.top-1&&r.bottom<=G.bottom+1;});
   ok(last,`${tag}: the last game can be scrolled to`);
   await page.click('button[data-view="carousel"]');await page.waitForTimeout(500);
-  ok(/^1 \/ 51$/.test((await page.textContent('#dots')).trim()),`${tag}: the carousel shows "1 / 51"`,(await page.textContent('#dots')).trim().slice(0,40));
-  await page.click('#next');await page.waitForTimeout(650);ok(/^2 \/ 51$/.test((await page.textContent('#dots')).trim()),`${tag}: › moves the counter on`);
+  ok((await page.textContent('#dots')).trim()===`1 / ${want+40}`,`${tag}: the carousel shows "1 / ${want+40}"`,(await page.textContent('#dots')).trim().slice(0,40));
+  await page.click('#next');await page.waitForTimeout(650);ok((await page.textContent('#dots')).trim()===`2 / ${want+40}`,`${tag}: › moves the counter on`);
   ok(await overflow(page)<=1,`${tag}: carousel not wider than the screen`);
   const real=errs.filter(e=>!/pretend|404/.test(e));ok(!real.length,`${tag}: no errors`,real.join(' | '));await ctx.close();}
  // the ⋮ menu opens the log and help as windows; Escape closes them; the ⓘ shows the description

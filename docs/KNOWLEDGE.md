@@ -19,7 +19,7 @@ what the AI did, when, and why, and play any past week's version.
 
 | Path | What |
 |---|---|
-| `index.html` + `assets/home.js` | The home app on one screen: top bar (ⓘ popover, Tiles/Carousel switch saved as `retro.view` and chosen before first paint, ⋮ menu) and the two views. Tiles are sized by `fitTiles()` (most columns × rows that fit on one screen; once tiles would drop under ~165 px they scroll inside the page instead, with as many ~250 px columns as fit, 2 on phones; the page itself never scrolls); the carousel is a CSS 3D ring (`place()`, `goTo()`), with a dot per game up to 16 games and a "3 / 24" counter after that. Nothing needs changing as games are added (the rig checks 51). `window.ARCADE_HOME` is the test hook |
+| `index.html` + `assets/home.js` | The home app on one screen: top bar (ⓘ popover, Tiles/Carousel switch saved as `retro.view` and chosen before first paint, ⋮ menu) and the two views. Tiles are sized by `fitTiles()` (most columns × rows that fit on one screen; once tiles would drop under ~165 px they scroll inside the page instead, with as many ~250 px columns as fit, 2 on phones; the page itself never scrolls); the carousel is a CSS 3D ring (`place()`, `goTo()`), with a dot per game up to 16 games and a "3 / 24" counter after that. Nothing needs changing as games are added (the rig checks the real games + 40 pretend ones). `window.ARCADE_HOME` is the test hook |
 | windows (`#win-log`, `#win-how` in `index.html`) | App-style windows opened from ⋮; hash addresses `#log`, `#log/game=id`, `#log/run-N`, `#how`; Back/Escape/✕ close |
 | search (in `home.js`) | `find()` scores the name (start, whole word, anywhere) then words in the description; never commercial names. `highlight(id)` glows the tile or turns the carousel |
 | previews (in `home.js`) | `<video class=clip>` over each still; landscape games get `.wide` (shown whole, `contain`); an IntersectionObserver plays tiles on screen; the carousel plays its front card; none for reduced motion |
@@ -122,7 +122,7 @@ the rig read these. Ids are permanent: the history is keyed on them.
 - **Pages:** on every device, in both views:
   - the page never scrolls, and is never too wide
   - one tile or card per game; every tile fits on one screen (bigger than a phone) until there are too many, then they scroll; buttons aren't clipped
-  - "home with 51 games": 40 pretend AI games injected on every device; tiles stay ≥140×120, the last can be scrolled to, nothing is wider than the screen, the carousel counter reads 1 / 51 and moves on
+  - "home with N games": 40 pretend AI games injected on every device; tiles stay ≥140×120, the last can be scrolled to, nothing is wider than the screen, the carousel counter reads 1 / N (counted, never a fixed number) and moves on
   - the carousel turns by › and by drag
   - the ⋮ menu opens the log and help windows; Escape and ✕ close them; ⓘ shows the description
   - links work, and there are no errors

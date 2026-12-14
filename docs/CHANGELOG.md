@@ -2,6 +2,13 @@
 
 The AI's changes to the games are logged separately in `data/changes.json` (the evolution page).
 
+## Rig fix — 14 Dec 2026 (no version change: the site is unchanged)
+
+- **Run 6 had been held back four times (27 Nov, 29 Nov, 6 Dec, 13 Dec) by our test, not by the AI.** The
+  "home with lots of games" check expected the carousel to read "1 / 51", a number fixed for 11 games; every
+  run 6 added a game, so it read "1 / 52". The check now counts the real games plus the 40 pretend ones.
+  Checked with `--quick` on `main` (1,036 passed) and on run 6's branch with 12 games (1,074 passed).
+
 ## 1.4.0 — 11 Dec 2026
 
 - **Game controllers.** Every game now opens through `play.html?p=<side>/<page>`, a thin page that holds

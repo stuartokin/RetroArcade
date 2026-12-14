@@ -47,3 +47,7 @@ See also `docs/SHARED-LESSONS.md` in stuartokin.github.io.
 14. **Controllers can be added without touching the games.** Same-origin frames can be sent key presses
     (`new win.KeyboardEvent(...)` dispatched inside the frame), so a wrapper page gives every game, including
     the AI's future ones, controller support for free. (11 Dec 2026)
+15. **A fixed number in a test broke every new game.** The "lots of games" check expected the carousel to read
+    "1 / 51" (11 real games + 40 pretend ones). Each attempt at run 6 added a 12th game, got "1 / 52", and was held
+    back four Sundays running (27 Nov – 13 Dec) though the AI's work was fine. Tests must count what is there,
+    never hard-code how many games exist. Read the failing check's name before blaming the AI. (14 Dec 2026)
