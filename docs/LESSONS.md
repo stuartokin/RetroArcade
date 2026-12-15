@@ -58,3 +58,6 @@ See also `docs/SHARED-LESSONS.md` in stuartokin.github.io.
 17. **The live site is at horizonqltd.com, not github.io.** `stuartokin.github.io/RetroArcade/` redirects there, so
     the rig's `--url` with the github.io address crashes in the hosted checks (the test page and the arcade end up
     on different sites). Use `--url=https://horizonqltd.com/RetroArcade/`. (15 Dec 2026)
+18. **A Claude cloud session can't push tags** (the git proxy refuses with 403), so the backup-tag rule can't be
+    followed from one. Name the last good commit in the CHANGELOG and the reply instead, or push the tag from
+    a local machine. (15 Dec 2026)

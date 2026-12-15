@@ -11,6 +11,9 @@ The AI's changes to the games are logged separately in `data/changes.json` (the 
 - The live site is at `https://horizonqltd.com/RetroArcade/` (github.io redirects there). The docs and the rig's
   `--url` example now say so; with the github.io address the rig stopped in the hosted checks. Live site checked
   with `--quick`: 1,014 passed.
+- A red "Tests" run on 15 Dec (commit `7d3f22d`, branch `ai/run-006`) had no jobs: GitHub reacting to pull request 5
+  closing when run 6 reached `main`. Nothing was tested or failed; the fix above stops it recurring.
+- No backup tag for the workflow change: a Claude cloud session can't push tags. Restore point: `7d3f22d`.
 
 ## Rig fix — 14 Dec 2026 (no version change: the site is unchanged)
 
