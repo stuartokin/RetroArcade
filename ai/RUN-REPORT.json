@@ -1,25 +1,23 @@
 {
-  "title": "Planet Guardian gets its own cast, a living planet and an alarm for kidnapped colonists",
-  "summary": "This week was all about Planet Guardian. Its enemies and wording followed one well-known old arcade game too closely, so it now has its own story: you protect colonists who live in glowing domes from Grabbers, Frenzies, Hunters, Seeders, Hives and Stingers. Everything is now drawn in code, with a night sky, a ringed moon, hills, a sleeker ship and glowing lasers. When a colonist is carried off out of sight, a siren sounds and an arrow flashes at the edge of the screen.",
-  "kind": "enhance",
+  "title": "A new game: Vine Swing, a monkey swinging through the jungle treetops",
+  "summary": "This week the AI invented its first game for the arcade. Every other game moves at the speed of the keys; Vine Swing is about momentum and timing instead: hold one button to throw a vine at a hook, swing, and let go at the right moment to fly. It needs only one button, so it suits small children and any screen.",
+  "kind": "new-game",
   "changes": [
-    {
-      "game": "guardian",
-      "what": [
-        "New, original cast: colonists instead of 'humanoids'; Grabbers, Frenzies, Hunters, Seeders, Hives and Stingers instead of names borrowed from an old commercial game; a Nova bomb; 'Wave clear' and 'Colony lost' screens",
-        "Every enemy, the ship and the colonists are now drawn in code with soft glows instead of small blocky sprites: the Grabber is a saucer with swaying legs and a tractor beam, the Frenzy a spiky, angry ball that watches you, the Hive a honeycomb, the Stingers little striped wasps",
-        "A real planet: night-sky gradient, a ringed moon, far hills that scroll more slowly, filled green hills with a glowing ridge and crystals, and a dome for each colonist that goes dark if they are lost. When the colony falls the land turns red and the domes go dark",
-        "A sleeker ship that tilts as it climbs or dives, turns round smoothly, leaves an engine trail and shows a shield bubble while it is protected; brighter lasers; shock rings when things explode",
-        "A siren and 'HELP!' when a colonist is grabbed, and a flashing arrow at the edge of the screen pointing to any colonist being carried off out of sight; carried colonists blink on the scanner",
-        "Fairer play: Grabbers wait a few seconds before their first grab in the first two waves, they rise a little more slowly, enemy shots are slower in the first two waves, at most three Hunters at once, and chasers near you are moved away when you come back after losing a ship",
-        "Fixes: Grabbers no longer sink into the ground while lining up, and the stars no longer jump when you fly all the way round the planet",
-        "New heads-up display: bigger colonist count, ship icons for lives and star icons for Nova bombs"
-      ],
-      "why": "Stuart asked for this run to focus on Planet Guardian. It was the plainest-looking game left, and its names and wording broke the arcade's rule of being original, so it needed a new identity as well as a new look. The alarm and arrow help with the hardest part of the game: noticing a kidnapping that is happening off screen."
-    }
+    {"game": "swing", "what": [
+      "New game: a monkey swings from hook to hook across the jungle treetops, with real pendulum swinging. Hold Space, the Grab button or a finger on the game to grab the hook shown by the dotted line; let go to fly. Left and right pump the swing.",
+      "Bananas, berries and gold stars to collect, with a fruit multiplier that grows up to five times; bonuses for big air, somersaults and looping right round a hook.",
+      "The jungle changes every 200 metres: morning, sunny treetops, sunset, then a night sky with a moon and fireflies. Wobbly hooks that move, old twigs that snap, and parrots to dodge come in as you go further. An extra life every other zone.",
+      "Distance posts in the river, and a flag at your best distance on this device.",
+      "Everything is drawn in code, with its own music theme. Upright phones and the folded Fold get a taller view so the game fills the screen."
+    ], "why": "Stuart asked for a new game. None of the eleven games is built on momentum, and a one-button game is the easiest kind for children to pick up on a phone."},
+    {"game": "all", "what": ["The player shell knows the new game: its Grab button, help line and music theme. No other game changed."], "why": "Needed to add the new game."}
   ],
-  "new_games": [],
-  "retired_games": [],
-  "tested": "Full test rig on the AI-enhanced side: 1,255 checks passed (every screen size from a 344-pixel-wide folded phone to 4K, upright and sideways, keyboard and touch), and the Planet Guardian checks again after the last small changes (455 passed). I played it with real key presses and drove it with an autopilot through six waves, checked the off-screen alarm, the wave-clear screen and the lost-colony scene, and looked at pictures on a desktop, a folded Fold upright and a Fold on its side.",
-  "next": "On a tall, narrow phone the wide game still leaves empty space above and below; a future run could let Planet Guardian show more sky on tall screens. After that, back to Brick Blaster, or music that reacts to what is happening in the game."
+  "ideas": [
+    "Vine Swing: a monkey swings from hook to hook across the jungle; hold to grab, let go to fly.",
+    "Putt Planet: crazy golf on little planets, where the ball curves round each planet's pull.",
+    "Lantern Lift: steer a sky lantern up a windy canyon by warming and cooling its flame."
+  ],
+  "new_games": ["swing"],
+  "tested": "Full test rig on the AI side (1,546 checks) and the quick rig afterwards (689), all passing. Played it with real key presses through to the game-over screen on a laptop-sized window, and with taps and a held finger on the folded and open Fold sizes, a phone and the Fold on its side. A simple autopilot played for two minutes at a time, reaching zone 8 (about 1,600 metres) with no errors; I looked at pictures of every time of day.",
+  "next": "Watch how far people get and tune the hook spacing; maybe a daily course that is the same for everyone. Putt Planet is still a good idea for a future new-game run."
 }

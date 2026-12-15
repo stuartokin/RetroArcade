@@ -90,7 +90,16 @@
    "desc": "Stack, spin and clear lines. 2 players: send junk to your rival!",
    "play": "play.html?game=blocks",
    "origin": "classic"
+  },
+  {
+   "id": "swing",
+   "name": "Vine Swing",
+   "icon": "🐒",
+   "desc": "Swing through the jungle treetops: hold to grab a hook, let go to fly!",
+   "play": "play.html?game=swing",
+   "origin": "ai",
+   "born": "2026-12-15"
   }
  ],
- "run": 5
+ "run": 6
 }

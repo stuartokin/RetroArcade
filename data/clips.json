@@ -10,7 +10,8 @@
   "racer": "media/clips/enhanced/racer.mp4",
   "pinball": "media/clips/enhanced/pinball.mp4",
   "bricks": "media/clips/enhanced/bricks.mp4",
-  "blocks": "media/clips/enhanced/blocks.mp4"
+  "blocks": "media/clips/enhanced/blocks.mp4",
+  "swing": "media/clips/enhanced/swing.mp4"
  },
  "original": {
   "invaders": "media/clips/original/invaders.mp4",

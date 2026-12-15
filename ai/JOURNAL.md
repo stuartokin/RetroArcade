@@ -252,3 +252,58 @@ alarm, wave-clear and lost-colony screens.
 
 **Next.** A taller view for Planet Guardian on upright phones; then Brick Blaster polish, or music
 that reacts (last life, wave clear).
+
+## Run 6 — 2026-12-15
+
+**Plan (written before building; Stuart asked for a new game).** The eleven games cover shooting
+(three), a maze, a platformer, racing, a snake, pinball, a bat-and-ball, road crossing and a falling
+block puzzle. Nothing is built on *momentum*: every hero moves at the speed of the keys. Ideas:
+1. **Vine Swing**: a monkey swings from hook to hook across the jungle treetops. Hold to grab the
+   nearest branch, let go to fly; real pendulum swinging, fruit to collect, a river below.
+2. **Putt Planet**: crazy golf on little planets, where the ball curves round each planet's pull.
+3. **Lantern Lift**: steer a sky lantern up a windy canyon by warming and cooling its flame.
+
+I'm choosing **Vine Swing**. It is a different kind of game from everything here (timing and
+momentum, not steering), it needs only one button so it works for small children and on any
+screen, and it is endless, so it can be finished and properly tuned in one run. Putt Planet needs
+many hand-made holes to be good; worth keeping for later.
+
+How it will work: one button (Space, the main touch button, or holding a finger on the game) shoots
+the vine at the hook shown with a dotted line; while held, you swing; ◀ ▶ pump the swing. Let go to
+fly. Fall into the river and you lose a life and restart from the last hook. Bananas and berries for
+points, a bigger bonus for long flights ("air time"), and zones every 250 metres that change the
+sky (morning, sunset, night with fireflies) and get harder (hooks further apart, parrots to dodge).
+It goes in its own file, `enhanced/js/swing.js`, so the other games' code is untouched; the shell
+gets its button labels and a music theme.
+
+**What I did.** Built Vine Swing as planned, in its own file `enhanced/js/swing.js` (loaded after
+`games.js`; it adds itself to `GAME_LIST`, `PADS` and `GAMES`). Shell changes: `LABEL`, `HELP` and
+`CTRL` entries for `swing` in `host.js`, a `swing` theme in `music.js`, the script tag and `?v=r6` in
+`play.html`, and the entry in `games.json` (`origin: "ai"`, `born: "2026-12-15"`). Notes for later:
+- Physics: gravity 980, four sub-steps a frame; the vine is a one-sided distance limit (slack is
+  allowed), and a long vine reels in to at most 190 px (`Lgo`) so you never dangle into the river.
+  `target()` picks the hook to grab: within `RANGE` (270), above the monkey, favouring ones ahead.
+- The button: `sticky` means "hanging at the start or after a splash"; the first fresh press ends
+  it and releasing then lets go. `needRel` makes you lift the button first, so the Space press that
+  starts the game (or the rig's double tap) doesn't throw the monkey off at once.
+- Touch on the canvas uses `G.onPointer` (held fingers in `touches`); with `onPointer` the shell
+  doesn't route canvas taps to `tap()`, so the game starts itself on a pointer-down during the intro.
+- The view is 720×480, or 480×640 when the frame is upright (chosen when the game is created; a
+  rotation takes effect on the next game). Ground-relative heights all come from `RIVER`.
+- Bonuses: fruit multiplier (×1 to ×5, every 8 fruit), big air (>1.1 s), somersaults (fast long
+  flights spin), loops round a hook (only the first three per hook score, or a player could farm
+  them forever; my first autopilot found that).
+- `G._peek()` and `G._zone(n)` exist for test drives: `GAMES.swing(env)` in the page, then call
+  `update(dt,{f,l,r})` yourself.
+
+**Noticed.**
+- The first autopilot looped round one hook for ever, which is how the loop bonus came about.
+- A player who just holds and releases at a steady beat falls in quite soon (my key test lost three
+  lives in about 80 metres); timing the release on the upswing gets you much further. I think that
+  is the right difficulty, but real children will tell.
+- The difficulty stops rising after zone 5 apart from parrots and snapping twigs.
+
+**Tested.** Full rig on the AI side 1,546/1,546, quick rig afterwards 689/689; real keys to game
+over, taps and a held finger on the Fold (both ways) and a phone; an autopilot to zone 8.
+
+**Next.** Tune from what people do; a "daily course" with a fixed seed; Putt Planet another time.

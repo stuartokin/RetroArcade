@@ -399,6 +399,67 @@
    "model": null,
    "actions": "https://github.com/stuartokin/RetroArcade/actions/runs/46046177448",
    "pr": "https://github.com/stuartokin/RetroArcade/pull/4"
+  },
+  {
+   "run": 6,
+   "date": "2026-12-15",
+   "kind": "new-game",
+   "focus": "new-game",
+   "title": "A new game: Vine Swing, a monkey swinging through the jungle treetops",
+   "summary": "This week the AI invented its first game for the arcade. Every other game moves at the speed of the keys; Vine Swing is about momentum and timing instead: hold one button to throw a vine at a hook, swing, and let go at the right moment to fly. It needs only one button, so it suits small children and any screen.",
+   "changes": [
+    {
+     "game": "swing",
+     "what": [
+      "New game: a monkey swings from hook to hook across the jungle treetops, with real pendulum swinging. Hold Space, the Grab button or a finger on the game to grab the hook shown by the dotted line; let go to fly. Left and right pump the swing.",
+      "Bananas, berries and gold stars to collect, with a fruit multiplier that grows up to five times; bonuses for big air, somersaults and looping right round a hook.",
+      "The jungle changes every 200 metres: morning, sunny treetops, sunset, then a night sky with a moon and fireflies. Wobbly hooks that move, old twigs that snap, and parrots to dodge come in as you go further. An extra life every other zone.",
+      "Distance posts in the river, and a flag at your best distance on this device.",
+      "Everything is drawn in code, with its own music theme. Upright phones and the folded Fold get a taller view so the game fills the screen."
+     ],
+     "why": "Stuart asked for a new game. None of the eleven games is built on momentum, and a one-button game is the easiest kind for children to pick up on a phone."
+    },
+    {
+     "game": "all",
+     "what": [
+      "The player shell knows the new game: its Grab button, help line and music theme. No other game changed."
+     ],
+     "why": "Needed to add the new game."
+    }
+   ],
+   "ideas": [
+    "Vine Swing: a monkey swings from hook to hook across the jungle; hold to grab, let go to fly.",
+    "Putt Planet: crazy golf on little planets, where the ball curves round each planet's pull.",
+    "Lantern Lift: steer a sky lantern up a windy canyon by warming and cooling its flame."
+   ],
+   "new_games": [
+    "swing"
+   ],
+   "retired_games": [],
+   "tested": "Full test rig on the AI side (1,546 checks) and the quick rig afterwards (689), all passing. Played it with real key presses through to the game-over screen on a laptop-sized window, and with taps and a held finger on the folded and open Fold sizes, a phone and the Fold on its side. A simple autopilot played for two minutes at a time, reaching zone 8 (about 1,600 metres) with no errors; I looked at pictures of every time of day.",
+   "next": "Watch how far people get and tune the hook spacing; maybe a daily course that is the same for everyone. Putt Planet is still a good idea for a future new-game run.",
+   "status": "live",
+   "archive": "archive/run-006/",
+   "shots": {
+    "invaders": "media/runs/006/invaders.jpg",
+    "maze": "media/runs/006/maze.jpg",
+    "meteor": "media/runs/006/meteor.jpg",
+    "guardian": "media/runs/006/guardian.jpg",
+    "ladder": "media/runs/006/ladder.jpg",
+    "racer": "media/runs/006/racer.jpg",
+    "snake": "media/runs/006/snake.jpg",
+    "pinball": "media/runs/006/pinball.jpg",
+    "bricks": "media/runs/006/bricks.jpg",
+    "hopper": "media/runs/006/hopper.jpg",
+    "blocks": "media/runs/006/blocks.jpg",
+    "swing": "media/runs/006/swing.jpg"
+   },
+   "cost_usd": 3.06,
+   "turns": 48,
+   "minutes": 20,
+   "model": null,
+   "actions": "https://github.com/stuartokin/RetroArcade/actions/runs/49429222734",
+   "pr": null
   }
  ]
 }
