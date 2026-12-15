@@ -36,6 +36,9 @@
   neither `original/` nor `enhanced/` changed. **AI conditions changed:** `ai/BRIEF.md` now asks every play
   page to keep its keyboard controls listening on the page (the controller presses keys), and
   `tests/check.js` checks every game starts with A and pauses with START through `play.html`.
+- **15 Dec 2026**: `evolve.yml` closes any pull request left open on the run's branch by a held-back attempt
+  before opening the new one (run 6 couldn't open its own and published straight to `main`). Publishing only;
+  the AI's conditions are unchanged.
 - **14 Dec 2026**: **AI conditions changed (bug fix only):** `tests/check.js` no longer expects exactly 51 games in
   the "lots of games" check (it hard-coded 11 real games and failed every run that added one). Run 6 was held
   back by it four Sundays running.
@@ -57,8 +60,10 @@
 - [x] Watch the Sunday runs: pull requests open and merge, clips re-record, costs well inside the cap
       ($1.04–2.50 a run so far). Two runs were held back on 27 Nov, both by our side (rig flakes, then a
       push during the run); both fixed and published.
-- [ ] Watch run 6 (next Sunday, 20 Dec, or start it by hand): it should now publish. Its four earlier attempts
-      were held back by our test (fixed 14 Dec); pull request 5 is the stale one from 27 Nov.
+- [ ] Stuart to try: run 6, Vine Swing (published 15 Dec, started by hand). Its log entry has no pull request
+      link (pull request 5 from a held-back attempt was in the way; fixed 15 Dec).
+- [ ] Watch run 7 (Sun 20 Dec): it should open and merge its own pull request.
+- [ ] Optional tidy-up: branch `ai/run-006` is left over (its work is on `main`); safe to delete.
 - [ ] Watch the first monthly new-game run (Sun 6 Dec 2026): does it pitch, finish a game inside 250
       steps / $15, and do the new tile, preview and log entry look right?
 - [ ] Don't push to `main` while an evolve run is going (the publish step copes now, but it's cleaner).

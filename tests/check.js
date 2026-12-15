@@ -5,7 +5,8 @@
 //   node tests/check.js --quick             laptop + phone + folded Fold
 //   node tests/check.js --side=enhanced     only the AI's games (also: original)
 //   node tests/check.js --games=maze,snake  only these games
-//   node tests/check.js --url=https://stuartokin.github.io/RetroArcade/   check the live site
+//   node tests/check.js --url=https://horizonqltd.com/RetroArcade/   check the live site (not the github.io address: it
+//   redirects there, and the hosted checks then see a frame on another site and stop)
 const {chromium}=require('playwright');
 const {serve}=require('./serve.js');
 const fs=require('fs'),path=require('path');

@@ -2,6 +2,16 @@
 
 The AI's changes to the games are logged separately in `data/changes.json` (the evolution page).
 
+## Publish fix — 15 Dec 2026 (no version change: the site is unchanged)
+
+- **Run 6 (Vine Swing) is live**, started by hand after the rig fix below. It passed every check but couldn't open
+  its pull request: pull request 5 from a held-back attempt was still open on the same branch, so it published
+  straight to `main` and its log entry has no pull request link. `evolve.yml` now closes a leftover pull request
+  on the branch before opening a new one.
+- The live site is at `https://horizonqltd.com/RetroArcade/` (github.io redirects there). The docs and the rig's
+  `--url` example now say so; with the github.io address the rig stopped in the hosted checks. Live site checked
+  with `--quick`: 1,014 passed.
+
 ## Rig fix — 14 Dec 2026 (no version change: the site is unchanged)
 
 - **Run 6 had been held back four times (27 Nov, 29 Nov, 6 Dec, 13 Dec) by our test, not by the AI.** The

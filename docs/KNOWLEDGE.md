@@ -91,6 +91,7 @@ the rig read these. Ids are permanent: the history is keyed on them.
   7. **publish**:
      - one squashed commit on `ai/run-NNN`; if `main` moved on during the run, `onto-main.mjs` rebuilds
        it on the latest `main` (run's files win; the log and `version.json` are merged)
+     - closes any pull request a held-back attempt left open on the same branch (GitHub allows one per branch)
      - then a PR labelled 🤖 AI-maintained
      - adds the PR link to the entry, then auto-merges, then requests a Pages build
      - if PRs from Actions aren't allowed, it pushes straight to `main`

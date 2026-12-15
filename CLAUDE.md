@@ -1,6 +1,6 @@
 # CLAUDE.md — read this first
 
-This repo is **Retro Arcade** (`stuartokin/RetroArcade`, live at https://stuartokin.github.io/RetroArcade/):
+This repo is **Retro Arcade** (`stuartokin/RetroArcade`, live at https://horizonqltd.com/RetroArcade/; the github.io address redirects there):
 eleven original retro arcade games, each with two versions. **Original** is frozen; **AI-enhanced** is
 changed every week by an AI agent with free rein, and every change is logged, photographed and archived.
 It is an experiment to see what an AI does to the games over time. Static GitHub Pages site, no build step.
@@ -36,7 +36,7 @@ Start every human-led session by reading, in order:
 |---|---|
 | Look at it locally | `npm run serve` → http://localhost:8820/ |
 | Game controller, carousel wheel, ApolloMaths hosting | `play.html` + `assets/pad.js` + `assets/play.js` (outside the games); `assets/home.js` (KNOWLEDGE §2) |
-| Test everything | `node tests/check.js` (≈ 8 min) · `--quick` · `--side=enhanced` · `--games=maze` · `--url=https://stuartokin.github.io/RetroArcade/` |
+| Test everything | `node tests/check.js` (≈ 8 min) · `--quick` · `--side=enhanced` · `--games=maze` · `--url=https://horizonqltd.com/RetroArcade/` (not the github.io address) |
 | Start an AI run by hand | GitHub → Actions → *Evolve the games* → Run workflow (choose focus, game, note, budget) |
 | Pause the weekly run | `automation.json` → `"paused": true` (or the master in stuartokin.github.io) |
 | Choose the AI model | Repository variable `EVOLVE_MODEL` (Settings → Secrets and variables → Actions → Variables). Unset = Claude Code's default |

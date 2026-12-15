@@ -51,3 +51,10 @@ See also `docs/SHARED-LESSONS.md` in stuartokin.github.io.
     "1 / 51" (11 real games + 40 pretend ones). Each attempt at run 6 added a 12th game, got "1 / 52", and was held
     back four Sundays running (27 Nov – 13 Dec) though the AI's work was fine. Tests must count what is there,
     never hard-code how many games exist. Read the failing check's name before blaming the AI. (14 Dec 2026)
+16. **A held-back run leaves its pull request open, and that blocks the next attempt's.** GitHub allows one open
+    pull request per branch, and every attempt at a run uses the same branch (`ai/run-006`). When run 6 finally
+    passed (15 Dec) it couldn't open its own, fell back to pushing straight to `main`, and its log entry has no
+    pull request link. The workflow now closes a leftover pull request on the branch first. (15 Dec 2026)
+17. **The live site is at horizonqltd.com, not github.io.** `stuartokin.github.io/RetroArcade/` redirects there, so
+    the rig's `--url` with the github.io address crashes in the hosted checks (the test page and the arcade end up
+    on different sites). Use `--url=https://horizonqltd.com/RetroArcade/`. (15 Dec 2026)
