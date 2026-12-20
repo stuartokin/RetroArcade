@@ -38,8 +38,8 @@
   {
    "id": "ladder",
    "name": "Ladder Dash",
-   "icon": "🪜",
-   "desc": "Climb the girders, jump the rolling barrels, grab the trophy!",
+   "icon": "🏔️",
+   "desc": "Climb the snowy mountain, jump the rolling snowballs and raise your flag on the summit!",
    "play": "play.html?game=ladder",
    "origin": "classic"
   },
@@ -71,7 +71,7 @@
    "id": "bricks",
    "name": "Brick Blaster",
    "icon": "🧱",
-   "desc": "Smash the wall with power-ups — a new wall every level.",
+   "desc": "Smash picture walls with bombs, gems and power-ups — a new wall every level.",
    "play": "play.html?game=bricks",
    "origin": "classic"
   },
@@ -101,5 +101,5 @@
    "born": "2026-12-15"
   }
  ],
- "run": 6
+ "run": 7
 }

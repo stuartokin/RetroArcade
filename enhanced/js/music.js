@@ -12,7 +12,7 @@ const Music=(()=>{
   maze:{bpm:144,root:55,scale:'major',A:[0,5,3,4],B:[3,4,0,5],lead:'square',bass:'walk',drums:'back',arp:false,seed:23},
   meteor:{bpm:108,root:50,scale:'dorian',A:[0,0,6,3],B:[2,6,0,4],lead:'triangle',bass:'pulse',drums:'soft',arp:true,seed:37},
   guardian:{bpm:150,root:52,scale:'minor',A:[0,5,6,0],B:[3,4,5,4],lead:'sawtooth',bass:'drive',drums:'four',arp:false,seed:41},
-  ladder:{bpm:128,root:55,scale:'mixo',A:[0,6,3,0],B:[3,0,6,4],lead:'square',bass:'oompah',drums:'back',arp:false,seed:53},
+  ladder:{bpm:126,root:57,scale:'major',A:[0,5,3,4],B:[5,3,1,4],lead:'triangle',bass:'oompah',drums:'back',arp:true,seed:59},
   racer:{bpm:164,root:57,scale:'major',A:[0,4,5,3],B:[3,4,1,4],lead:'sawtooth',bass:'drive',drums:'four',arp:false,seed:67},
   snake:{bpm:104,root:55,scale:'major',A:[0,3,0,4],B:[5,3,1,4],lead:'triangle',bass:'pulse',drums:'soft',arp:true,seed:71},
   pinball:{bpm:136,root:55,scale:'mixo',A:[0,6,3,0],B:[5,6,3,4],lead:'square',bass:'walk',drums:'back',arp:true,seed:83},

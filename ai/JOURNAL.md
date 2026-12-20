@@ -307,3 +307,65 @@ gets its button labels and a music theme.
 over, taps and a held finger on the Fold (both ways) and a phone; an autopilot to zone 8.
 
 **Next.** Tune from what people do; a "daily course" with a fixed seed; Putt Planet another time.
+
+## Run 7 — 2026-12-20
+
+**Plan (written before building; my choice this week).** I took pictures of Brick Blaster, Ladder
+Dash, Maze Muncher and Invaders. Brick Blaster is plain but its look is generic. Ladder Dash is the
+bigger problem: sloped red zig-zag girders, an oil drum at the bottom that spits fireballs, a hammer
+power-up, "25M / 50M" height markers, a bonus box and something big at the top that rolls barrels.
+That is one famous commercial game almost piece for piece, the same problem Planet Guardian had in
+run 5. The brief asks for original work, so Ladder Dash gets its own identity, keeping the genre
+(climb ladders, jump things that roll down at you) and its id, name and controls:
+- **a snowy mountain**: a dusk sky with far peaks, rocky ledges with snow on top and icicles,
+  rope ladders, falling snow;
+- **snowballs that grow as they roll**: they start small at a wobbling snow cornice near the top and
+  get bigger (and harder to jump, worth more) on the way down;
+- **Frostlings**: little ice creatures that hatch when a snowball smashes at the bottom and wander
+  after you (instead of fireballs from an oil drum);
+- **a warm lantern** instead of a hammer: for a few seconds its glow melts any snow that comes close
+  (you can still jump while you carry it);
+- **crystals** to collect instead of stars, and **a flag to raise on the summit**;
+- **four mountains in turn** (Foothills, Ice Falls, Pine Ridge, Cloud Peak), my own layouts, instead
+  of one board for ever;
+- a climber drawn in code (bobble hat, backpack, walking and climbing animation) instead of an emoji;
+- no height markers or bonus box in the old style; a winter version of its music theme.
+
+Brick Blaster (added once Ladder Dash was finished and tested, as there was budget left): picture
+walls, bomb and gem bricks, combos, a rare extra life, a loop nudge and a new look.
+
+**What I did.** Built everything in the plan.
+- **Ladder Dash** is a rewrite of `makeLadder` in `enhanced/js/games.js` (plus the description and
+  icon 🏔️ in `games.json` and `GAME_LIST`, and a winter `ladder` theme in `music.js`). The rules
+  are the same shape as before (ledges with `a,b,yl,yr`, ladders `{x,g}` joining ledge `g` to
+  `g+1`, the top ledge is the summit). Mountains live in `MOUNTAINS`: two hand-made layouts and their
+  mirror images (`mirror()`), each with its own sky, moon position, flag position and lanterns. The
+  background, ledges and ladders are painted once per mountain into an off-screen canvas (`bg`).
+  Snowballs carry `r` (6 to 13, from `dist` rolled); the jump-over test and the hit test use it.
+  Frostlings hatch where a snowball leaves the bottom ledge (at most one per level number, up to 3).
+  `G._peek()` returns the climber, snowballs, Frostlings, ledges (`GIR`) and ladders (`LAD`).
+  `G.levelName` stays "Level" because the shell shows "<levelName> <level>"; the mountain name is
+  shown inside the game instead.
+- **Brick Blaster**: `makeBricks` rewritten around a `WALLS` list. A wall is either the old rule
+  `(r,c)=>bool` (converted to a picture with the old steel and tough-brick rules) or a picture of up
+  to 8 rows of 10 characters: `0-5` colour, `T` tough, `S` steel, `B` bomb, `G` gem. After the
+  twelfth wall the walls repeat with tough top rows. `smash()` handles points, bombs (recursive, one
+  cell round), combos (per ball, reset when the ball touches the bat) and capsule drops. `b.idle`
+  nudges a ball that hasn't touched the bat or a breakable brick for nine seconds (my autopilot took
+  five minutes on the castle before I widened its gate). The two-player code is kept.
+
+**Noticed.**
+- The shell's HUD shows `levelName` followed by the level number, so "Foothills 1" looked odd.
+- Drawing the lives inside the game with `G.lives=99` in a test drew 99 hats; capped at five.
+- An autopilot that only walks to the nearest ladder and jumps when a snowball is close reaches
+  level 4 to 6 with three lives, so the difficulty is about where it was.
+
+**Tested.** Quick rig 689/689 after Ladder Dash, then the full rig on the AI side 1,546/1,546 with
+both games done. Real key presses at 900×1000, and a tap to start on the folded Fold (344×882) and the
+Fold on its side (882×344), no console errors. Off-screen autopilots: six Ladder Dash games (levels
+2 to 6, every mountain seen), and Brick Blaster through all twelve walls. Looked at pictures of
+every mountain, every wall, both title screens and the phone layouts.
+
+**Next.** See whether the growing snowballs feel fair to real players (the biggest are 26 px tall,
+the jump clears about 50). A taller view for Planet Guardian on upright phones; music that reacts
+to the last life; Putt Planet as a future new game.
