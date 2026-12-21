@@ -62,9 +62,9 @@
       push during the run); both fixed and published.
 - [ ] Stuart to try: run 6, Vine Swing (published 15 Dec, started by hand). Its log entry has no pull request
       link (pull request 5 from a held-back attempt was in the way; fixed 15 Dec).
-- [ ] Run 7 (Sun 20 Dec: Ladder Dash's snowy mountain, Brick Blaster's picture walls) passed every check and opened pull
-      request 6, but the merge step was refused ("not mergeable"), so it isn't live. Stuart to decide on merging it.
-      Look at making the workflow's merge step wait and try again.
+- [ ] Stuart to try: run 7 (Ladder Dash's snowy mountain, Brick Blaster's picture walls). It passed every check on Sun
+      20 Dec but the merge step was refused ("not mergeable"); merged by hand on 21 Dec with Stuart's yes.
+- [ ] Look at making the workflow's merge step wait and try again, so a run isn't held back like run 7 was.
 - [ ] Optional tidy-up: branch `ai/run-006` is left over (its work is on `main`); safe to delete.
 - [ ] Watch the first monthly new-game run (Sun 6 Dec 2026): does it pitch, finish a game inside 250
       steps / $15, and do the new tile, preview and log entry look right?

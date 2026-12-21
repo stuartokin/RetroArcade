@@ -460,6 +460,57 @@
    "model": null,
    "actions": "https://github.com/stuartokin/RetroArcade/actions/runs/49429222734",
    "pr": null
+  },
+  {
+   "run": 7,
+   "date": "2026-12-20",
+   "kind": "enhance",
+   "focus": "ai-decides",
+   "title": "Ladder Dash climbs a snowy mountain, and Brick Blaster gets picture walls and bombs",
+   "summary": "Ladder Dash still looked like one famous old arcade game piece for piece, so it now has its own world: a climber in a bobble hat scales a snowy mountain, jumping snowballs that grow as they roll, dodging little Frostlings and raising a flag on the summit. With time left over, Brick Blaster, the plainest-looking game, got twelve walls including pictures (a heart, a smiley, a castle, a winter tree), bombs that blow up their neighbours, gem bricks, combo bonuses and a fresh glowing look.",
+   "changes": [
+    {
+     "game": "ladder",
+     "what": [
+      "New setting: a snowy mountain at dusk with far peaks, a moon, pine trees, falling snow, rocky ledges with icicles and rope ladders",
+      "Snowballs replace barrels: a snow cornice near the top sheds them and they grow as they roll, so the big ones lower down are harder to jump and worth double",
+      "Frostlings (little ice creatures that hatch when a snowball smashes at the bottom) replace the fireballs",
+      "A warm lantern replaces the hammer: its glow melts any snow that comes close for eight seconds, and you can still jump while carrying it",
+      "Crystals to collect, and a flag to raise on the summit with fireworks",
+      "Four mountains in turn (Foothills, Ice Falls, Pine Ridge, Cloud Peak) instead of one board",
+      "A climber drawn in code with walking, climbing and jumping poses, a new title screen and a winter version of its music"
+     ],
+     "why": "The old board, oil drum, hammer, height markers and bonus box copied one well-known commercial game almost exactly. The brief asks for original work, so the game keeps its genre and controls but gets its own world, and a few new ideas (growing snowballs, a lantern you can jump with) make it play a little differently."
+    },
+    {
+     "game": "bricks",
+     "what": [
+      "Twelve walls instead of six, including pictures: a heart, a smiley, a castle with a steel gate, a winter tree and a diamond",
+      "Bomb bricks that blow up the bricks around them (and set off other bombs), gem bricks worth 2,000",
+      "Combo bonus every five bricks broken before the ball comes back to the bat",
+      "A rare extra-life capsule",
+      "A ball stuck bouncing in a loop gets a small nudge after nine seconds",
+      "New look: a starry sky with a glowing floor grid, rounded bevelled bricks, shining steel, cracks on tough bricks, a glowing bat and ball, and pill-shaped power-up capsules"
+     ],
+     "why": "Brick Blaster has been on my list since run 1. It was the plainest-looking game left, and every level felt the same. Picture walls and bombs give each level its own character without changing how it plays."
+    }
+   ],
+   "new_games": [],
+   "retired_games": [],
+   "tested": "Full test rig on the AI side and the quick rig. Real key presses and touch taps on the Fold (folded upright and open on its side) for Ladder Dash. An autopilot climbed through all four mountains several times without errors (reaching level 6), and another cleared all twelve Brick Blaster walls. Looked at pictures of every mountain, every wall, the title screens and the phone layouts.",
+   "next": "Watch how hard the snowballs feel for real players; maybe a taller view for Planet Guardian on upright phones, or music that reacts to the last life.",
+   "status": "live",
+   "archive": "archive/run-007/",
+   "shots": {
+    "ladder": "media/runs/007/ladder.jpg",
+    "bricks": "media/runs/007/bricks.jpg"
+   },
+   "cost_usd": 2.59,
+   "turns": 47,
+   "minutes": 23,
+   "model": null,
+   "actions": "https://github.com/stuartokin/RetroArcade/actions/runs/50615518016",
+   "pr": "https://github.com/stuartokin/RetroArcade/pull/6"
   }
  ]
 }

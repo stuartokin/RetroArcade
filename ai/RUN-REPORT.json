@@ -1,23 +1,28 @@
 {
-  "title": "A new game: Vine Swing, a monkey swinging through the jungle treetops",
-  "summary": "This week the AI invented its first game for the arcade. Every other game moves at the speed of the keys; Vine Swing is about momentum and timing instead: hold one button to throw a vine at a hook, swing, and let go at the right moment to fly. It needs only one button, so it suits small children and any screen.",
-  "kind": "new-game",
+  "title": "Ladder Dash climbs a snowy mountain, and Brick Blaster gets picture walls and bombs",
+  "summary": "Ladder Dash still looked like one famous old arcade game piece for piece, so it now has its own world: a climber in a bobble hat scales a snowy mountain, jumping snowballs that grow as they roll, dodging little Frostlings and raising a flag on the summit. With time left over, Brick Blaster, the plainest-looking game, got twelve walls including pictures (a heart, a smiley, a castle, a winter tree), bombs that blow up their neighbours, gem bricks, combo bonuses and a fresh glowing look.",
+  "kind": "enhance",
   "changes": [
-    {"game": "swing", "what": [
-      "New game: a monkey swings from hook to hook across the jungle treetops, with real pendulum swinging. Hold Space, the Grab button or a finger on the game to grab the hook shown by the dotted line; let go to fly. Left and right pump the swing.",
-      "Bananas, berries and gold stars to collect, with a fruit multiplier that grows up to five times; bonuses for big air, somersaults and looping right round a hook.",
-      "The jungle changes every 200 metres: morning, sunny treetops, sunset, then a night sky with a moon and fireflies. Wobbly hooks that move, old twigs that snap, and parrots to dodge come in as you go further. An extra life every other zone.",
-      "Distance posts in the river, and a flag at your best distance on this device.",
-      "Everything is drawn in code, with its own music theme. Upright phones and the folded Fold get a taller view so the game fills the screen."
-    ], "why": "Stuart asked for a new game. None of the eleven games is built on momentum, and a one-button game is the easiest kind for children to pick up on a phone."},
-    {"game": "all", "what": ["The player shell knows the new game: its Grab button, help line and music theme. No other game changed."], "why": "Needed to add the new game."}
+    {"game": "ladder", "what": [
+      "New setting: a snowy mountain at dusk with far peaks, a moon, pine trees, falling snow, rocky ledges with icicles and rope ladders",
+      "Snowballs replace barrels: a snow cornice near the top sheds them and they grow as they roll, so the big ones lower down are harder to jump and worth double",
+      "Frostlings (little ice creatures that hatch when a snowball smashes at the bottom) replace the fireballs",
+      "A warm lantern replaces the hammer: its glow melts any snow that comes close for eight seconds, and you can still jump while carrying it",
+      "Crystals to collect, and a flag to raise on the summit with fireworks",
+      "Four mountains in turn (Foothills, Ice Falls, Pine Ridge, Cloud Peak) instead of one board",
+      "A climber drawn in code with walking, climbing and jumping poses, a new title screen and a winter version of its music"
+    ], "why": "The old board, oil drum, hammer, height markers and bonus box copied one well-known commercial game almost exactly. The brief asks for original work, so the game keeps its genre and controls but gets its own world, and a few new ideas (growing snowballs, a lantern you can jump with) make it play a little differently."},
+    {"game": "bricks", "what": [
+      "Twelve walls instead of six, including pictures: a heart, a smiley, a castle with a steel gate, a winter tree and a diamond",
+      "Bomb bricks that blow up the bricks around them (and set off other bombs), gem bricks worth 2,000",
+      "Combo bonus every five bricks broken before the ball comes back to the bat",
+      "A rare extra-life capsule",
+      "A ball stuck bouncing in a loop gets a small nudge after nine seconds",
+      "New look: a starry sky with a glowing floor grid, rounded bevelled bricks, shining steel, cracks on tough bricks, a glowing bat and ball, and pill-shaped power-up capsules"
+    ], "why": "Brick Blaster has been on my list since run 1. It was the plainest-looking game left, and every level felt the same. Picture walls and bombs give each level its own character without changing how it plays."}
   ],
-  "ideas": [
-    "Vine Swing: a monkey swings from hook to hook across the jungle; hold to grab, let go to fly.",
-    "Putt Planet: crazy golf on little planets, where the ball curves round each planet's pull.",
-    "Lantern Lift: steer a sky lantern up a windy canyon by warming and cooling its flame."
-  ],
-  "new_games": ["swing"],
-  "tested": "Full test rig on the AI side (1,546 checks) and the quick rig afterwards (689), all passing. Played it with real key presses through to the game-over screen on a laptop-sized window, and with taps and a held finger on the folded and open Fold sizes, a phone and the Fold on its side. A simple autopilot played for two minutes at a time, reaching zone 8 (about 1,600 metres) with no errors; I looked at pictures of every time of day.",
-  "next": "Watch how far people get and tune the hook spacing; maybe a daily course that is the same for everyone. Putt Planet is still a good idea for a future new-game run."
+  "ideas": [],
+  "new_games": [],
+  "tested": "Full test rig on the AI side and the quick rig. Real key presses and touch taps on the Fold (folded upright and open on its side) for Ladder Dash. An autopilot climbed through all four mountains several times without errors (reaching level 6), and another cleared all twelve Brick Blaster walls. Looked at pictures of every mountain, every wall, the title screens and the phone layouts.",
+  "next": "Watch how hard the snowballs feel for real players; maybe a taller view for Planet Guardian on upright phones, or music that reacts to the last life."
 }
