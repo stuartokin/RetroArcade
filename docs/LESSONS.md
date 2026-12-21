@@ -61,3 +61,8 @@ See also `docs/SHARED-LESSONS.md` in stuartokin.github.io.
 18. **A Claude cloud session can't push tags** (the git proxy refuses with 403), so the backup-tag rule can't be
     followed from one. Name the last good commit in the CHANGELOG and the reply instead, or push the tag from
     a local machine. (15 Dec 2026)
+19. **A 3D card exactly side-on to its parent never gets clicks.** The carousel turned a ring holding the cards; with
+    12 games two cards sat at 90° and 270° on it, and although they faced the player at the front, their buttons
+    were dead (Road Hopper, Planet Guardian). Turning the ring by a hair more doesn't help: the angle that matters
+    is card to ring. Turn each card itself. "It doesn't start" can mean the way in is broken, not the game: test by
+    really pressing the button, in both views, for every game. (21 Dec 2026)
