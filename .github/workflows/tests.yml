@@ -18,6 +18,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
+      - run: bash tests/publish.sh
       - run: node tests/check.js
       - if: always()
         run: cat tests/out/last-run.txt >> "$GITHUB_STEP_SUMMARY" || true

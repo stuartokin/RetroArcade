@@ -2,6 +2,17 @@
 
 The AI's changes to the games are logged separately in `data/changes.json` (the evolution page).
 
+## Publish fix — 21 Dec 2026 (no version change: the site is unchanged)
+
+- **A finished AI run no longer gets stuck at the merge.** Run 7 passed every check, then GitHub refused the merge
+  ("not mergeable"), most likely because the workflow asked about two seconds after its last push. The publish step now
+  waits until GitHub has the latest commit and says it can merge, and tries again for about 2½ minutes
+  (`tools/evolve/publish-pr.sh`). If it still can't, the run fails with a plain message and the pull request stays open.
+- **Leftover pull requests really are closed now.** The 15 Dec entry below says `evolve.yml` does this, but that change
+  never reached the workflow file; only the notes were committed.
+- New check, `bash tests/publish.sh` (a few seconds, pretend GitHub), also run by the Tests workflow.
+- Restore point: `f3bad40` (no backup tag: a Claude cloud session can't push tags).
+
 ## 1.4.1 — 21 Dec 2026
 
 - **Road Hopper and Planet Guardian start from the carousel again** (reported by Stuart: Road Hopper wouldn't
