@@ -45,6 +45,14 @@
 - **11 Dec 2026** (Stuart): ApolloMaths opens this arcade in a frame (its own 🕹 Retro Arcade tile); a
   grown-ups' switch there can hide the AI-enhanced games. ApolloMaths still isn't changed from this repo.
 
+- **21 Dec 2026**: **AI conditions changed** in `tests/check.js`. One new demand on the home page, not the games: every
+  game's play buttons must be pressable in the carousel. One false failure removed: the "lots of games" check waits
+  for the tiles to be laid out. `ai/BRIEF.md` and `guard.mjs` are unchanged.
+- **21 Dec 2026** (Stuart said yes): the weekly run's publish step waits and retries the merge, and closes leftover pull
+  requests itself (the 15 Dec line above never reached the workflow; see LESSONS 21). Publishing only.
+- **21 Dec 2026** (Stuart said yes to each): pull requests 6 (run 7), 7 (1.4.1) and 8 (weekly run fix) merged. A Claude
+  cloud session may only push to its own branch, so its work reaches `main` by pull request.
+
 ## Open / waiting on Stuart
 
 - [x] `ANTHROPIC_API_KEY` secret (done 16 Nov).
@@ -65,7 +73,8 @@
 - [ ] Stuart to try: run 7 (Ladder Dash's snowy mountain, Brick Blaster's picture walls). It passed every check on Sun
       20 Dec but the merge step was refused ("not mergeable"); merged by hand on 21 Dec with Stuart's yes.
 - [ ] Watch run 8 (Sun 27 Dec): the merge step now waits and tries again (21 Dec); it should publish by itself.
-- [ ] Optional tidy-up: branch `ai/run-006` is left over (its work is on `main`); safe to delete.
+- [ ] Stuart to try: Road Hopper and Planet Guardian from the carousel, and an AI button there with the Fold sideways (1.4.1).
+- [ ] Optional tidy-up: branches `ai/run-006` and `ai/run-007` are left over (their work is on `main`); safe to delete.
 - [ ] Watch the first monthly new-game run (Sun 6 Dec 2026): does it pitch, finish a game inside 250
       steps / $15, and do the new tile, preview and log entry look right?
 - [ ] Don't push to `main` while an evolve run is going (the publish step copes now, but it's cleaner).
