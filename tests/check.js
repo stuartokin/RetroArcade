@@ -61,6 +61,12 @@ async function checkHome(browser,base,d,E,O){const want=new Set([...E.games.map(
    const box=await page.$eval('#ringWrap',e=>{const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};});const b2=await page.evaluate(()=>ARCADE_HOME.front());
    await page.mouse.move(box.x+120,box.y);await page.mouse.down();for(let i=1;i<=8;i++)await page.mouse.move(box.x+120-i*40,box.y);await page.mouse.up();await page.waitForTimeout(650);
    ok(await page.evaluate(()=>ARCADE_HOME.front())!==b2,`${tag}: dragging turns the carousel`);
+   // every game's play buttons can really be pressed when its card is at the front (Road Hopper's couldn't, Dec 2026)
+   await page.addStyleTag({content:'.card{transition:none!important}'});
+   const dead=await page.evaluate(async()=>{const bad=[];for(const c of document.querySelectorAll('.card')){const id=c.id.slice(2);ARCADE_HOME.highlight(id);
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    for(const a of c.querySelectorAll('.acts a')){const r=a.getBoundingClientRect(),e=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);if(!e||e.closest('a')!==a)bad.push(id+(a.classList.contains('ai')?' (AI)':''));}}return bad;});
+   ok(!dead.length,`${tag}: every game's play buttons can be pressed in the carousel`,dead.join(', '));
    await page.evaluate(()=>ARCADE_HOME.highlight('blocks'));await page.waitForTimeout(700);ok(await page.evaluate(()=>ARCADE_HOME.front())==='blocks',`${tag}: a search result turns the carousel to that game`);
    ok(await page.$$eval('.card video.clip',v=>v.filter(x=>!x.paused).length)<=1,`${tag}: only the front card plays its preview`);}
   ok(!errs.length,`${tag}: no errors`,errs.join(' | '));await ctx.close();}

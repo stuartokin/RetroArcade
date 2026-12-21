@@ -2,6 +2,17 @@
 
 The AI's changes to the games are logged separately in `data/changes.json` (the evolution page).
 
+## 1.4.1 — 21 Dec 2026
+
+- **Road Hopper and Planet Guardian start from the carousel again** (reported by Stuart: Road Hopper wouldn't
+  start, either version). The games were fine and worked from the tiles; in the carousel their play buttons took
+  no clicks or taps, on any screen. It began when run 6 added a 12th game: the 4th and 10th cards then sat exactly
+  side-on to the ring that held them, and the browser never sends clicks to such a card. Each card is now turned
+  on its own instead; it looks the same (`place()` in `assets/home.js`).
+- On the Fold held sideways, the carousel's AI buttons ran off the edge of the narrow cards; those cards now use the
+  short button labels the small tiles already had.
+- Rig: on every device, every game's play buttons must be pressable when its card is at the front of the carousel.
+
 ## Publish fix — 15 Dec 2026 (no version change: the site is unchanged)
 
 - **Run 6 (Vine Swing) is live**, started by hand after the rig fix below. It passed every check but couldn't open

@@ -53,9 +53,11 @@
  const frontIndex=()=>((Math.round(-angle/step)%N)+N)%N;
  function place(anim){const H=wrap.clientHeight,W=wrap.clientWidth;if(!W||!H)return;
   let cw,ch;if(W<640){cw=Math.min(W*.8,H*.86*.66);ch=Math.min(H*.86,cw/.66);}else{ch=Math.min(H*.86,(W*.72)/.74);cw=ch*.74;}wrap.style.setProperty('--cw',cw+'px');wrap.style.setProperty('--ch',ch+'px');
-  radius=(cw/2)/Math.tan(Math.PI/N)*1.12;ring.style.transition=anim?'transform .55s cubic-bezier(.2,.8,.2,1)':'none';
-  ring.style.transform=`translateZ(${-radius}px) rotateY(${angle}deg)`;const f=frontIndex();
-  cards.forEach((c,i)=>{c.style.transform=`rotateY(${i*step}deg) translateZ(${radius}px)`;const dlt=Math.abs(((i*step+angle)%360+540)%360-180);
+  radius=(cw/2)/Math.tan(Math.PI/N)*1.12;const f=frontIndex();
+  // each card is turned on its own, not by turning the ring that holds them: a card exactly side-on to its parent
+  // (90° or 270°, which 12 games land on) never gets clicks from the browser, even when it is facing the player
+  cards.forEach((c,i)=>{c.style.transition=anim?'transform .55s cubic-bezier(.2,.8,.2,1),opacity .25s,border-color .25s,box-shadow .25s':'';
+   c.style.transform=`translateZ(${-radius}px) rotateY(${i*step+angle}deg) translateZ(${radius}px)`;const dlt=Math.abs(((i*step+angle)%360+540)%360-180);
    c.style.opacity=String(Math.max(.18,1-dlt/150));c.classList.toggle('front',i===f);c.setAttribute('aria-hidden',i===f?'false':'true');
    c.querySelectorAll('a').forEach(a=>a.tabIndex=i===f?0:-1);});
   if(many)$('dots').firstChild.textContent=`${f+1} / ${N}`;else [...$('dots').children].forEach((b,i)=>b.setAttribute('aria-current',String(i===f)));if(typeof videos==='function'&&lastFront!==f){lastFront=f;videos();}}
