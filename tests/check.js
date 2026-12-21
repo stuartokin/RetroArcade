@@ -75,6 +75,8 @@ async function checkHome(browser,base,d,E,O){const want=new Set([...E.games.map(
  {const {ctx,page,errs}=await newPage(browser,d);const tag=`home with ${want+40} games @${d.name}`;
   await page.route('**/enhanced/games.json',async r=>{const j=await (await r.fetch()).json();const src=j.games.slice();for(let i=0;i<40;i++){const g=src[i%src.length];j.games.push({...g,id:'pretend'+i,name:'Pretend '+(i+1),origin:'ai',born:'2026-12-01'});}r.fulfill({json:j});});
   await page.goto(base+'?view=tiles',{waitUntil:'load'});await page.waitForFunction(()=>window.ARCADE_HOME&&ARCADE_HOME.ready,null,{timeout:8000}).catch(()=>{});await page.waitForTimeout(150);
+  // tiles are 2 px wide until the first layout, which a slow machine (4K on a CI runner) may not reach in 150 ms
+  await page.waitForFunction(()=>{const t=document.querySelector('.tile');return t&&t.getBoundingClientRect().width>20;},null,{timeout:5000}).catch(()=>{});
   ok(await page.$$eval('.tile',t=>t.length)===want+40,`${tag}: a tile for every game`);
   ok(await overflow(page)<=1,`${tag}: not wider than the screen`,`${await overflow(page)}px too wide`);
   ok(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1),`${tag}: the page itself never scrolls`);

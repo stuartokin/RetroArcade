@@ -66,3 +66,7 @@ See also `docs/SHARED-LESSONS.md` in stuartokin.github.io.
     were dead (Road Hopper, Planet Guardian). Turning the ring by a hair more doesn't help: the angle that matters
     is card to ring. Turn each card itself. "It doesn't start" can mean the way in is broken, not the game: test by
     really pressing the button, in both views, for every game. (21 Dec 2026)
+20. **GitHub needs a moment after a push before it can merge.** It works out "mergeable" in the background, so a merge
+    asked for straight away can be refused although nothing is wrong (run 7). Wait for the answer, and retry. (21 Dec 2026)
+21. **The notes said a workflow fix was in; it wasn't.** The 15 Dec commit changed only the docs. After a wrap-up, check
+    the commit contains the file the notes talk about (`git show --stat`). (21 Dec 2026)

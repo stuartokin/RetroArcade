@@ -202,6 +202,10 @@ jobs:
           if [ "$(git rev-parse FETCH_HEAD)" != "$BASE" ]; then
             node tools/evolve/onto-main.mjs "$BASE" "$(git rev-parse HEAD)" FETCH_HEAD
           fi
+          # a held-back attempt's pull request on this branch would block a new one
+          # (the script is taken from before the AI's work, so a run that failed the rule check can't have changed it)
+          git show "$BASE:tools/evolve/publish-pr.sh" > "$RUNNER_TEMP/publish-pr.sh"
+          bash "$RUNNER_TEMP/publish-pr.sh" close-old "$BRANCH" || echo "::warning::Couldn't check for leftover pull requests on $BRANCH."
           git push -f origin "$BRANCH"
           gh label create "🤖 AI-maintained" --color 7b2ff7 --description "Changed by the weekly AI run" --force -R "$REPO" || true
           if [ "$PASSED" != "true" ]; then
@@ -216,7 +220,8 @@ jobs:
             node tools/evolve/finalise.mjs --pr="$URL"
             git commit -q -am "Run $RUN: link the pull request in the log"
             git push origin "$BRANCH"
-            gh pr merge "$URL" --squash --delete-branch -R "$REPO"
+            # waits and tries again while GitHub works out whether it can merge
+            bash "$RUNNER_TEMP/publish-pr.sh" merge "$URL" "$BRANCH"
           else
             # pull requests from Actions not allowed in Settings: publish straight to main instead
             echo "::warning::Couldn't open a pull request (check Settings → Actions → 'Allow GitHub Actions to create and approve pull requests'). Publishing straight to main."

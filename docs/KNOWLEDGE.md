@@ -37,7 +37,7 @@ what the AI did, when, and why, and play any past week's version.
 | `ai/BRIEF.md` | The AI's standing brief (humans only) |
 | `ai/JOURNAL.md` | The AI's notebook between runs |
 | `ai/RUN-REPORT.json` | The latest run's report (AI writes it; the workflow copies it into the log) |
-| `tools/evolve/` | `prepare.mjs` (run number + prompt), `guard.mjs` (rule check), `finalise.mjs` (log, archive, pictures, PR text), `narrate.mjs` (readable Actions log) |
+| `tools/evolve/` | `prepare.mjs` (run number + prompt), `guard.mjs` (rule check), `finalise.mjs` (log, archive, pictures, PR text), `narrate.mjs` (readable Actions log), `publish-pr.sh` (close leftover pull requests, merge with retries; tested by `tests/publish.sh`) |
 | `tools/shots.js` | Pictures of games a couple of seconds into play |
 | `tools/clips.js` | 6-second looping clips of each game played by an autopilot (ffmpeg) → `media/clips/<side>/<id>.mp4` + `data/clips.json`. Per-game key plans, hold times and no-fire list at the top; retries if the game ends during a take |
 | `tests/check.js`, `tests/serve.js` | The test rig and a tiny static server |
@@ -93,7 +93,7 @@ the rig read these. Ids are permanent: the history is keyed on them.
        it on the latest `main` (run's files win; the log and `version.json` are merged)
      - closes any pull request a held-back attempt left open on the same branch (GitHub allows one per branch)
      - then a PR labelled 🤖 AI-maintained
-     - adds the PR link to the entry, then auto-merges, then requests a Pages build
+     - adds the PR link to the entry, then auto-merges (`publish-pr.sh`: waits and retries for about 2½ minutes), then requests a Pages build
      - if PRs from Actions aren't allowed, it pushes straight to `main`
 - **If the guard or tests fail:** the branch is pushed and a "⚠️ failed checks" PR is opened for
   Stuart. Nothing goes live and the log is not changed.

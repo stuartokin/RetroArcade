@@ -64,7 +64,7 @@
       link (pull request 5 from a held-back attempt was in the way; fixed 15 Dec).
 - [ ] Stuart to try: run 7 (Ladder Dash's snowy mountain, Brick Blaster's picture walls). It passed every check on Sun
       20 Dec but the merge step was refused ("not mergeable"); merged by hand on 21 Dec with Stuart's yes.
-- [ ] Look at making the workflow's merge step wait and try again, so a run isn't held back like run 7 was.
+- [ ] Watch run 8 (Sun 27 Dec): the merge step now waits and tries again (21 Dec); it should publish by itself.
 - [ ] Optional tidy-up: branch `ai/run-006` is left over (its work is on `main`); safe to delete.
 - [ ] Watch the first monthly new-game run (Sun 6 Dec 2026): does it pitch, finish a game inside 250
       steps / $15, and do the new tile, preview and log entry look right?
