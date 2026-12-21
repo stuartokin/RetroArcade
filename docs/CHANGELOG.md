@@ -11,6 +11,8 @@ The AI's changes to the games are logged separately in `data/changes.json` (the 
 - **Leftover pull requests really are closed now.** The 15 Dec entry below says `evolve.yml` does this, but that change
   never reached the workflow file; only the notes were committed.
 - New check, `bash tests/publish.sh` (a few seconds, pretend GitHub), also run by the Tests workflow.
+- Rig: the "home with lots of games" check waits for the tiles to be laid out before measuring them. On 21 Dec it
+  measured too soon at 4K on GitHub's slower machine and failed `main` although the site was fine.
 - Restore point: `f3bad40` (no backup tag: a Claude cloud session can't push tags).
 
 ## 1.4.1 — 21 Dec 2026
