@@ -60,7 +60,8 @@ See also `docs/SHARED-LESSONS.md` in stuartokin.github.io.
     on different sites). Use `--url=https://horizonqltd.com/RetroArcade/`. (15 Dec 2026)
 18. **A Claude cloud session can't push tags** (the git proxy refuses with 403), so the backup-tag rule can't be
     followed from one. Name the last good commit in the CHANGELOG and the reply instead, or push the tag from
-    a local machine. (15 Dec 2026)
+    a local machine. Other repos push a `backup/<date>-<what>` branch instead (shared lesson
+    61), if the session is allowed to push other branches. (15 Dec 2026, added to 21 Dec)
 19. **A 3D card exactly side-on to its parent never gets clicks.** The carousel turned a ring holding the cards; with
     12 games two cards sat at 90° and 270° on it, and although they faced the player at the front, their buttons
     were dead (Road Hopper, Planet Guardian). Turning the ring by a hair more doesn't help: the angle that matters
