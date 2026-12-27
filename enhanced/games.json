@@ -7,15 +7,15 @@
    "id": "invaders",
    "name": "Invaders",
    "icon": "👾",
-   "desc": "Defend the base — and a bonus game after every wave.",
+   "desc": "Defend the moon base from swooping space bugs, with a bonus game after every wave.",
    "play": "play.html?game=invaders",
    "origin": "classic"
   },
   {
    "id": "maze",
    "name": "Maze Muncher",
-   "icon": "🟡",
-   "desc": "Munch every dot. Grab a power dot to chase the monsters!",
+   "icon": "🐡",
+   "desc": "Eat up a new reef every level, find the lost babies, and puff up to scare the sea creatures!",
    "play": "play.html?game=maze",
    "origin": "classic"
   },
@@ -101,5 +101,5 @@
    "born": "2026-12-15"
   }
  ],
- "run": 7
+ "run": 8
 }
