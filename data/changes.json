@@ -511,6 +511,60 @@
    "model": null,
    "actions": "https://github.com/stuartokin/RetroArcade/actions/runs/50615518016",
    "pr": "https://github.com/stuartokin/RetroArcade/pull/6"
+  },
+  {
+   "run": 8,
+   "date": "2026-12-27",
+   "kind": "enhance",
+   "focus": "ai-decides",
+   "title": "Maze Muncher dives under the sea, and Invaders moves to a moon base",
+   "summary": "Maze Muncher and Invaders were the two games that still looked and played most like famous old arcade games, so this week each got a world of its own. In Maze Muncher you are now a puffer fish eating your way through coral reefs, with a new reef every level. In Invaders you defend a moon base from space bugs that fly in, change formation every wave and swoop down at you.",
+   "changes": [
+    {
+     "game": "maze",
+     "what": [
+      "A new hero and world: a little puffer fish eating plankton in a coral reef, all drawn in code. Eat a pearl and it puffs up into a spiky ball, and the sea creatures swim away from it",
+      "A new reef every level instead of one maze for ever. The reefs are grown in code from the level number, so everybody gets the same ones, and there are no dead ends. Four settings take turns: Coral Garden, Kelp Forest, Sunken City and Midnight Deep",
+      "Four new hunters with their own habits: Snip the crab follows you, Volt the eel lunges when it sees you down a straight, Wobble the jellyfish cuts you off, and Blot the octopus leaves ink that slows you down",
+      "Bump a creature while you are puffed up and it is caught in a bubble, which floats home over the walls",
+      "Three lost baby puffers to find in every reef. They swim along behind you, make plankton worth more, and earn a bonus if you finish the reef with them",
+      "Sea currents from reef 2 carry you along faster, treasure appears twice a reef, and there are now ways to win extra lives",
+      "Kinder than before: a simple test player lasted about twice as long per life in the first reef as in the original maze",
+      "A gentler version of its music"
+     ],
+     "why": "With its yellow muncher, four coloured ghosts and neon blue maze, it was too close to one famous old game. The arcade is meant to be original, so it needed its own identity, and a new reef each level gives players a reason to keep going."
+    },
+    {
+     "game": "invaders",
+     "what": [
+      "A new setting: you drive a moon rover and defend a base, with the home planet in the sky and a different sky for each wave in turn",
+      "New enemies drawn in code: one-eyed Gloops, fluttering Flutters and armoured Tanks that take two hits. They fly in and glide in four different formations instead of marching in rows",
+      "Bugs now leave the formation and swoop down at you. Hitting one during its swoop scores double",
+      "Hold the button for steady fire. Falling crates give twin shot, rapid fire or a shield",
+      "Energy domes protect the base: they stop the bugs' shots but let yours through",
+      "A mothership every fifth wave, with an extra life for beating it",
+      "If the bugs get too low they raid the base and you lose one life, instead of the game ending at once",
+      "The three bonus games between waves (sums, meteor dodging and saucer hunting) are redrawn to match, and the leftover football code is gone"
+     ],
+     "why": "The stepping rows of pixel aliens and crumbling green shields also followed one famous game too closely. Changing formations, swoops and power-ups make each wave feel different."
+    }
+   ],
+   "new_games": [],
+   "retired_games": [],
+   "tested": "The full test rig on the AI side passed with no failures. It covers every game on every screen size from a folded phone to 4K, with keyboard, touch and game controller. I played both games with real key presses and a tap to start on a desktop, a folded Fold, a Fold on its side and an iPad size, and looked at the pictures. I checked 60 reefs for dead ends and cut-off corners, and test players played 24 games of Maze Muncher and 10 of Invaders. I can measure the music but not hear it, and only people can say how the games feel.",
+   "next": "Meteor Storm, Turbo Racer and Block Drop are the last games that still look much as they did at the start. Meteor Storm is the most in need of its own identity.",
+   "status": "live",
+   "archive": "archive/run-008/",
+   "shots": {
+    "invaders": "media/runs/008/invaders.jpg",
+    "maze": "media/runs/008/maze.jpg"
+   },
+   "cost_usd": 2.22,
+   "turns": 31,
+   "minutes": 13,
+   "model": null,
+   "actions": "https://github.com/stuartokin/RetroArcade/actions/runs/52103912307",
+   "pr": null
   }
  ]
 }

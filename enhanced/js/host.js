@@ -39,7 +39,7 @@ const Host=(()=>{
  // a quick tap (pressed and released between two frames) is remembered until the game has seen it
  const inp=()=>{const o={};for(const k of ['l','r','u','d','f','b'])o[k]=!!(pad[k]||latch[k]);for(const key in keys)if(keys[key]&&KEYMAP[key])o[KEYMAP[key]]=true;return o;};
  const LABEL={invaders:{l:'◀',r:'▶',f:'● FIRE'},maze:{l:'◀',r:'▶',u:'▲',d:'▼'},meteor:{l:'⟲',r:'⟳',u:'▲ Thrust',f:'● Fire',d:'🌀 Hyper'},guardian:{u:'▲',d:'▼',l:'◀',r:'▶',f:'🔥 Fire',b:'💣 Bomb'},ladder:{l:'◀',r:'▶',u:'▲ Climb',d:'▼',f:'⤴ Jump'},racer:{l:'◀',r:'▶',u:'▲ Go',d:'▼ Brake',f:'🔥 Nitro'},snake:{l:'◀',r:'▶',u:'▲',d:'▼'},pinball:{l:'◀ Flip',r:'▶ Flip',f:'⬆ Launch'},bricks:{l:'◀',r:'▶',f:'● Serve'},hopper:{l:'◀',r:'▶',u:'▲',d:'▼'},blocks:{l:'◀',r:'▶',u:'⟳ Turn',d:'▼',f:'⤓ Drop'},swing:{l:'◀',r:'▶',f:'🌿 Grab'}};
- const HELP={maze:' Or swipe on the maze.',snake:' Or swipe on the game.',hopper:' Or swipe on the game.',bricks:' Or drag on the game.',invaders:' Or drag on the game.',swing:' Vine Swing: hold Space (or hold a finger on the game) to grab a hook, let go to fly; ◀ ▶ pump the swing.'};
+ const HELP={maze:' Or swipe on the reef.',snake:' Or swipe on the game.',hopper:' Or swipe on the game.',bricks:' Or drag on the game.',invaders:' Or drag on the game.',swing:' Vine Swing: hold Space (or hold a finger on the game) to grab a hook, let go to fly; ◀ ▶ pump the swing.'};
 
  // ---------- scores ----------
  const fmtN=n=>Math.round(n||0).toLocaleString('en-GB');

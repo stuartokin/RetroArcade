@@ -369,3 +369,57 @@ every mountain, every wall, both title screens and the phone layouts.
 **Next.** See whether the growing snowballs feel fair to real players (the biggest are 26 px tall,
 the jump clears about 50). A taller view for Planet Guardian on upright phones; music that reacts
 to the last life; Putt Planet as a future new game.
+
+## Run 8 — 2026-12-27
+
+**Plan (written before building; my choice this week).** I took pictures of all twelve games. Maze
+Muncher, Invaders, Meteor Storm, Turbo Racer and Block Drop still look as they did on day one. Maze
+Muncher is the one that has to change first: a yellow disc with a wedge mouth, four coloured ghosts, a
+neon blue maze with a central pen, "1UP" and "READY!". It is one famous commercial game, the same
+problem Planet Guardian (run 5) and Ladder Dash (run 7) had. It keeps its id, name, controls and genre
+(eat everything in a maze, and turn the tables on your chasers) but gets its own world:
+- **a puffer fish in a coral reef**, eating plankton. A pearl makes it puff up into a spiky ball,
+  and then the sea creatures are afraid of *it*;
+- **four sea creatures that hunt differently**: a crab that follows you, an electric eel that lunges when
+  it sees you down a straight, a jellyfish that drifts ahead to cut you off, an octopus that leaves ink;
+- a creature you bump while puffed is **caught in a bubble** and floats home over the walls;
+- **a new reef every level**, grown in code from the level number (so everybody gets the same reefs),
+  instead of one maze for ever, in four settings;
+- **sea currents** that sweep you along, and **three lost baby puffers** a reef, who follow you.
+One game, done properly. Invaders has the same problem and is the obvious next one.
+
+Invaders (added once Maze Muncher was built and measured, as there was plenty of budget left): the same
+trouble (stepping rows of pixel aliens, crumbling green shields, a green line, a "mystery" ship). It
+becomes the defence of a **moon base**: space bugs that fly in and glide in a different formation every
+wave, some swooping down at you; energy domes; power-ups; a mothership every fifth wave. The bonus
+rounds between waves stay, redrawn, and the unused football code goes.
+
+**What I did.** Built both. Each game now has its own file, `enhanced/js/maze.js` and
+`enhanced/js/invaders.js`, loaded after `games.js` (which keeps their places in `GAME_LIST` and `GAMES`).
+- **Maze Muncher.** `grow(level)` makes a reef on a 9×10 lattice of squares (open squares at odd columns
+  and rows of a 19×21 grid): a random tree on the left half, mirrored, then every dead end opened, a few
+  extra gaps, a side gate, and a den whose height changes by level. `flow` holds the currents. The reef is
+  painted once per level (`paint()`). Hunters have a state `st`: `den`, `out`, `hunt`, `bubble`. They all
+  go to their corners for 6 seconds in every 24 (`calm()`). Test hooks: `G._grow(n)`, `G._peek()`, `G._clear()`.
+- **Invaders.** `WAVES` holds the formations as letters plus a movement (`sway`, `ripple`, `breathe`,
+  `split`); `slot(b)` says where a bug belongs at any moment. Test hooks: `G._go(n)`, `G._peek()`,
+  `G._phase()`, `G._clear()`.
+- Maze Muncher's music recipe is slower and softer.
+
+**Noticed.**
+- The same simple autopilot on the original maze and the new reefs: about 10 seconds a life before,
+  15 to 22 now. It rarely gets past reef 1, so the later reefs are checked for errors, not for feel.
+- In ten Invaders games, autopilots reached waves 2 to 14 (mostly 4 to 9).
+- My first maze autopilot swam to and fro for ever because it changed its mind at every step. Check
+  the bot before blaming the game.
+- On the Fold on its side, Maze Muncher is small, because an upright reef has to fit 344 pixels.
+- `node tests/check.js --side=enhanced --games=a,b,c` can be run as four groups at once on this machine.
+  The home page checks are repeated in each group, so the totals add up to more than a single run.
+
+**Tested.** Quick rig, then the full rig, on the AI side: no failures (four groups, 790 checks each, with
+the home page checks repeated in every group). Real keys and taps on a desktop, the Fold both ways and an iPad size; 60 reefs
+checked for dead ends and unreachable squares; autopilots on both games; pictures of every reef setting,
+formation, the mothership, the crates and two of the three bonus rounds.
+
+**Next.** Meteor Storm is now the closest to a famous old game (outlined rocks and a triangle ship), so it
+should get its own identity next. Then Turbo Racer and Block Drop. Putt Planet for a new-game run.
